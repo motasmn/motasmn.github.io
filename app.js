@@ -138,13 +138,14 @@ function renderProducts() {
 
 function renderGraphic() {
   $("#graphic").innerHTML = GRAPHIC.map((g) => {
-    const tall = g.shape === "tall" ? " tall" : "";
-    const inner = `<img src="assets/graphic/${esc(g.id)}.webp" alt="${esc(g[lang])}" loading="lazy" width="600" height="${g.shape === "tall" ? 1066 : 469}">
+    const tall = g.shape === "tall" ? " tall" : g.shape === "post" ? " post" : "";
+    const inner = `<img src="assets/graphic/${esc(g.id)}.webp" alt="${esc(g[lang])}" loading="lazy" width="600" height="${g.shape === "tall" ? 1066 : g.shape === "post" ? 750 : 469}">
       <figcaption>${esc(g[lang])}</figcaption>`;
     if (okId(g.video)) return `<button class="g-card g-video${tall}" data-id="${esc(g.video)}" data-shape="tall" aria-label="${esc(g[lang])}">${inner}<span class="play">${PLAY}</span></button>`;
     if (/^\d+$/.test(g.id)) return `<a class="g-card${tall}" href="https://www.behance.net/gallery/${esc(g.id)}/${encodeURIComponent(g.slug)}" target="_blank" rel="noopener">${inner}</a>`;
     return `<div class="g-card${tall}">${inner}</div>`;
   }).join("");
+  [...$("#graphic").children].forEach((el, i) => { if (/^#[0-9a-f]{3,8}$/i.test(GRAPHIC[i].bg || "")) el.style.background = GRAPHIC[i].bg; });
 }
 
 function applyLang() {

@@ -464,3 +464,8 @@ h2 { letter-spacing: -.01em; }
 button.g-card { display: block; width: 100%; padding: 0; text-align: inherit; cursor: pointer; }
 .g-card .play { width: 54px; height: 54px; opacity: .92; z-index: 3; }
 .g-card:hover .play { transform: scale(1.1); }
+
+/* 4:5 social posts — shown whole (contain) on their own background colour */
+.g-card.post { grid-row: span 2; aspect-ratio: auto; }
+.g-card.post img { object-fit: contain; }
+.g-card.post.loaded { animation: none; }

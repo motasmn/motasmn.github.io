@@ -28,10 +28,16 @@ const FEATURED = [
 const BEHANCE = "https://www.behance.net/motasamnemrawei";
 const GRAPHIC = [
   /* مرتبة من الأقوى للأضعف — shape "tall" = غلاف ريل، video = بيشغّل الريل */
+  { id: "rc-logo", ar: "Roast & Craft — الشعار", en: "Roast & Craft — Logo" },
+  { id: "rc-1", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست الافتتاح", en: "Roast & Craft — Launch Post" },
+  { id: "rc-5", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست منتج", en: "Roast & Craft — Product Post" },
   { id: "sard-fajr-1", shape: "tall", video: "0jJU2IRVMc8", ar: "غلاف ريل — نشامى الفجر", en: "Reel Cover — Dawn Heroes" },
   { id: "sard-ep01-1", shape: "tall", video: "8CToh3Jvgwg", ar: "غلاف ريل — دماغك شاف 9", en: "Reel Cover — Your Brain Saw 9" },
   { id: "251559283", slug: "_",    ar: "كراج تصليح السيارات",        en: "Car Repair Garage" },
   { id: "252242653", slug: "_",    ar: "مانجا طبيعي",                en: "Natural Mango" },
+  { id: "rc-2", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ١", en: "Roast & Craft — Carousel 1" },
+  { id: "rc-3", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ٢", en: "Roast & Craft — Carousel 2" },
+  { id: "rc-4", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ٣", en: "Roast & Craft — Carousel 3" },
   { id: "252201773", slug: "_",    ar: "ميلك شيك",                   en: "Milkshake" },
   { id: "251873503", slug: "Iced-latte", ar: "آيس لاتيه",           en: "Iced Latte" },
   { id: "sard-ep01-2", shape: "tall", video: "8CToh3Jvgwg", ar: "غلاف ريل — الدماغ عليه سعر", en: "Reel Cover — A Price on the Brain" },
