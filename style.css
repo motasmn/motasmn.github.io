@@ -469,3 +469,120 @@ button.g-card { display: block; width: 100%; padding: 0; text-align: inherit; cu
 .g-card.post { grid-row: span 2; aspect-ratio: auto; }
 .g-card.post img { object-fit: contain; }
 .g-card.post.loaded { animation: none; }
+
+/* =========================================================
+   v15 — featured brand slide, lightbox, stats, motion polish
+   ========================================================= */
+
+/* scroll progress */
+.progress {
+  position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, #D9822B, var(--acc), #F8C77A);
+  transform: scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 12px rgba(242,165,65,.6);
+}
+[dir="rtl"] .progress { transform-origin: 100% 50%; }
+
+/* hero: cursor light + shimmering gold accent */
+.hero { isolation: isolate; }
+.hero.lit { background: radial-gradient(520px circle at var(--hx) var(--hy), rgba(242,165,65,.07), transparent 65%); }
+.hero h1 em {
+  background: linear-gradient(110deg, #D9822B 0%, var(--acc) 30%, #FFE2B0 45%, var(--acc) 60%, #D9822B 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: goldsheen 5s ease-in-out infinite;
+}
+@keyframes goldsheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+/* stats */
+.stats { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin-top: 2.4rem; }
+.stat { display: block; }
+.stat b {
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--ink), #b9b2a6); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat span { color: var(--acc); font-weight: 700; font-size: 1.4rem; }
+.stat span { margin-inline-start: .2rem; }
+.stat p { color: var(--mute); font-size: .85rem; margin-top: .35rem; }
+.stat + .stat { padding-inline-start: 2.6rem; border-inline-start: 1px solid var(--line); }
+
+/* slider: number, smoother transitions, tilt */
+.s-num {
+  position: absolute; z-index: 2; top: 1.4rem; inset-inline-end: 1.8rem; direction: ltr;
+  font-size: 1rem; font-weight: 700; color: var(--ink); letter-spacing: .1em; opacity: 0; transition: opacity .6s .3s;
+}
+.s-num small { color: var(--mute); font-size: .75rem; margin-inline-start: .15rem; }
+.slide.on .s-num { opacity: .85; }
+.slide { transition: opacity .9s var(--ease), visibility .9s, filter .9s var(--ease); filter: blur(8px); }
+.slide.on { filter: none; }
+.s-media { perspective: 1100px; }
+.s-media > * {
+  transform-style: preserve-3d;
+  transition: opacity .9s var(--ease) .12s, transform .9s var(--ease) .12s, box-shadow .4s;
+}
+.slide.on .s-media > * { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.slide.on .s-media > .tilt { transition: opacity .9s var(--ease), transform .12s linear, box-shadow .4s; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(242,165,65,.25); }
+.s-media > *::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.16), transparent 55%);
+}
+.s-media > .tilt::after { opacity: 1; }
+
+/* brand slide: fanned stack of the identity */
+.s-media.brand > .brand-stack {
+  position: relative; width: min(100%, 560px); aspect-ratio: 600 / 470; overflow: visible;
+  border: 0; box-shadow: none; background: none; padding: 0;
+}
+.brand-stack .st {
+  position: absolute; border-radius: 16px; object-fit: cover; box-shadow: 0 26px 60px rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.1); transition: transform .8s var(--ease);
+}
+.brand-stack .st0 { inset: 0; margin: auto; width: 62%; height: auto; aspect-ratio: 600 / 470; z-index: 3; }
+.brand-stack .st1, .brand-stack .st2 { top: 2%; height: 96%; width: auto; aspect-ratio: 4 / 5; background: #F6EFE6; object-fit: contain; }
+.brand-stack .st1 { inset-inline-start: 2%; z-index: 1; transform: rotate(-7deg); }
+.brand-stack .st2 { inset-inline-end: 2%; z-index: 2; transform: rotate(6deg); }
+.slide:not(.on) .brand-stack .st1, .slide:not(.on) .brand-stack .st2 { transform: none; }
+.brand-stack:hover .st1 { transform: rotate(-11deg) translateX(-8%); }
+.brand-stack:hover .st2 { transform: rotate(10deg) translateX(8%); }
+.brand-stack:hover .st0 { transform: scale(1.03); }
+.s-media.brand > .brand-stack::after { display: none; }
+
+/* lightbox */
+.modal-box.img { width: min(980px, 100%); }
+.modal-box.img .frame { aspect-ratio: auto; background: none; overflow: visible; }
+.lb { margin: 0; display: grid; gap: .8rem; justify-items: center; animation: fade .4s var(--ease); }
+.lb img { max-height: calc(100vh - 9rem); width: auto; max-width: 100%; border-radius: var(--r); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lb figcaption { display: flex; gap: 1rem; align-items: center; font-weight: 700; font-size: .95rem; }
+.lb figcaption span { color: var(--mute); font-weight: 400; font-size: .8rem; direction: ltr; unicode-bidi: isolate; }
+button.g-img { cursor: zoom-in; }
+
+/* staggered grid rise */
+.rise { opacity: 0; translate: 0 28px; transition-property: opacity, translate, transform, box-shadow, border-color; transition-duration: .7s, .7s, .4s, .4s, .3s; transition-timing-function: var(--ease); }
+.rise.in { opacity: 1; translate: 0 0; }
+
+/* magnetic buttons */
+.btn, .wa-float { transition: transform .25s var(--ease), translate .35s var(--ease), background .2s, color .2s, border-color .2s, box-shadow .3s; }
+.mag { transition-duration: .25s, .12s, .2s, .2s, .2s, .3s; }
+
+/* primary button: light sweep */
+.btn.primary::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
+  background-size: 250% 100%; background-position: 130% 0; transition: background-position .8s var(--ease);
+}
+.btn.primary:hover::before { background-position: -30% 0; }
+
+/* thumbnails: gold progress glow */
+.sthumbs button.on .bar::after { box-shadow: 0 0 10px rgba(242,165,65,.7); }
+.sthumbs button.on img { box-shadow: 0 8px 20px rgba(242,165,65,.18); }
+
+@media (max-width: 760px) {
+  .s-num { top: .9rem; inset-inline-end: 1rem; font-size: .85rem; }
+  .s-media.brand > .brand-stack { width: 88%; height: auto; }
+  .stats { gap: 1rem 1.6rem; }
+  .stat + .stat { padding-inline-start: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; translate: none; }
+  .hero h1 em { animation: none; }
+  .slide { filter: none; }
+  .brand-stack .st { transition: none; }
+}

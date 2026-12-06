@@ -17,11 +17,15 @@ const VIDEOS = [
   { id: "XlvsiSecJ5U", type: "motion", shape: "tall", thumb: "v5", ar: "مش مطلوب منك تكون كامل", en: "Nobody Expects Perfect", roleAr: "مونتاج • موشن جرافيك", roleEn: "Edit • Motion Graphics" },
 ];
 
-/* السلايدر بأول الصفحة — أقوى ٣ أعمال (kind: "video" أو "graphic"، ref = id من القوائم) */
+/* السلايدر بأول الصفحة — أقوى ٣ أعمال
+   kind: "video" (ref = id فيديو) | "graphic" (ref = id تصميم) | "brand" (هوية كاملة: cover + gallery)
+   ar/en اختياري = عنوان بديل للسلايد */
 const FEATURED = [
-  { kind: "video",   ref: "aLlZvtC4z5c" },
-  { kind: "graphic", ref: "251559283" },
-  { kind: "video",   ref: "O2lhqY7skkA" },
+  { kind: "video", ref: "0jJU2IRVMc8", ar: "نشامى الفجر", en: "Dawn Heroes" },
+  { kind: "brand", cover: "rc-logo", gallery: ["rc-logo", "rc-1", "rc-5", "rc-2", "rc-3", "rc-4"],
+    ar: "Roast & Craft", en: "Roast & Craft",
+    roleAr: "هوية كاملة لمقهى: شعار • بوستات • كاروسيل", roleEn: "Full café identity: Logo • Posts • Carousels" },
+  { kind: "video", ref: "8CToh3Jvgwg", ar: "ليش الأسعار بتخلص بـ99؟", en: "Why Prices End in .99" },
 ];
 
 /* الجرافيك ديزاين — من Behance */

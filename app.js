@@ -14,7 +14,7 @@ const T = {
     contactTitle: "عندك مشروع؟ <em>خلينا نحكي.</em>",
     contactLead: "بردّ عليك بأسرع وقت — واتساب أو إيميل، اللي بريحك.",
     btnWa: "واتساب", btnMail: "إيميل", footName: "معتصم النمراوي",
-    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "أدوات", bHome: "الرئيسية", toolsTitle: "أدوات بتسرّع شغلك", toolsLead: "إضافات صغيرة للمونتيرية والمصممين، بتوفّر ساعات من الشغل المتكرر.", perk1: "بتشتغل على دافنشي المجاني", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اطلبها", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري أداة", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", edit: "مونتاج", motion: "موشن",
+    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "أدوات", bHome: "الرئيسية", toolsTitle: "أدوات بتسرّع شغلك", toolsLead: "إضافات صغيرة للمونتيرية والمصممين، بتوفّر ساعات من الشغل المتكرر.", perk1: "بتشتغل على دافنشي المجاني", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اطلبها", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري أداة", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", slBrand: "شوف الهوية كاملة", brand: "هوية بصرية", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", stSeries: "سلسلة محتوى أصلية", scroll: "انزل", edit: "مونتاج", motion: "موشن",
     waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
     title: "معتصم النمراوي | Portfolio",
   },
@@ -33,7 +33,7 @@ const T = {
     contactTitle: "Got a project? <em>Let's talk.</em>",
     contactLead: "I reply fast — WhatsApp or email, whichever suits you.",
     btnWa: "WhatsApp", btnMail: "Email", footName: "Moatasem Al-Namrawi",
-    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Tools", bHome: "Home", toolsTitle: "Tools that speed up your work", toolsLead: "Small add-ons for editors and designers that save hours of repetitive work.", perk1: "Works on DaVinci Resolve FREE", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Order", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", edit: "Editing", motion: "Motion",
+    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Tools", bHome: "Home", toolsTitle: "Tools that speed up your work", toolsLead: "Small add-ons for editors and designers that save hours of repetitive work.", perk1: "Works on DaVinci Resolve FREE", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Order", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", slBrand: "View full identity", brand: "Brand Identity", stVid: "edited & motion videos", stGfx: "designs & identities", stSeries: "original content series", scroll: "Scroll", edit: "Editing", motion: "Motion",
     waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
     title: "Moatasem Al-Namrawi | Portfolio",
   },
@@ -44,6 +44,7 @@ if (lang !== "ar" && lang !== "en") lang = "ar";
 const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const okId = (x) => /^[\w-]{6,20}$/.test(x || "");
 let filter = "all";
+let statsDone = false;
 
 const $ = (s) => document.querySelector(s);
 const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
@@ -71,27 +72,39 @@ function renderSlider() {
     if (x.kind === "video") {
       const v = VIDEOS.find((v) => v.id === x.ref && okId(v.id)); if (!v) return null;
       const img = v.thumb ? `assets/video/${esc(v.thumb)}.webp` : `https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
-      return { img, shape: v.shape, title: v[lang], kicker: t[v.type], role: lang === "ar" ? v.roleAr : v.roleEn,
-        media: `<button class="thumb" data-id="${esc(v.id)}" data-shape="${esc(v.shape)}" aria-label="${esc(v[lang])}"><img src="${img}" alt=""><span class="play">${PLAY}</span></button>`,
+      const title = x[lang] || v[lang];
+      return { img, shape: v.shape, title, kicker: t[v.type], role: lang === "ar" ? v.roleAr : v.roleEn,
+        media: `<button class="thumb" data-id="${esc(v.id)}" data-shape="${esc(v.shape)}" aria-label="${esc(title)}"><img src="${img}" alt=""><span class="play">${PLAY}</span></button>`,
         cta: `<button class="btn primary thumb-cta" data-id="${esc(v.id)}" data-shape="${esc(v.shape)}">${t.slPlay}</button>` };
+    }
+    if (x.kind === "brand") {
+      const gal = (x.gallery || []).filter((id) => GRAPHIC.some((g) => g.id === id)); if (!gal.length) return null;
+      const img = `assets/graphic/${esc(x.cover || gal[0])}.webp`;
+      const title = x[lang] || "";
+      const stack = gal.slice(1, 3).map((id, k) => `<img class="st st${k + 1}" src="assets/graphic/${esc(id)}.webp" alt="">`).join("");
+      return { img, shape: "brand", title, kicker: t.brand, role: lang === "ar" ? x.roleAr : x.roleEn,
+        media: `<button class="brand-stack" data-gal="${esc(gal.join(","))}" aria-label="${esc(title)}">${stack}<img class="st st0" src="${img}" alt=""></button>`,
+        cta: `<button class="btn primary gal-cta" data-gal="${esc(gal.join(","))}">${t.slBrand}</button>` };
     }
     const g = GRAPHIC.find((g) => g.id === x.ref); if (!g) return null;
     const url = `https://www.behance.net/gallery/${esc(g.id)}/${encodeURIComponent(g.slug)}`;
     const img = `assets/graphic/${esc(g.id)}.webp`;
-    return { img, shape: "wide", title: g[lang], kicker: t.tabGraphic, role: "",
-      media: `<a href="${url}" target="_blank" rel="noopener" aria-label="${esc(g[lang])}"><img src="${img}" alt="${esc(g[lang])}"></a>`,
+    const title = x[lang] || g[lang];
+    return { img, shape: "wide", title, kicker: t.tabGraphic, role: "",
+      media: `<a href="${url}" target="_blank" rel="noopener" aria-label="${esc(title)}"><img src="${img}" alt="${esc(title)}"></a>`,
       cta: `<a class="btn primary" href="${url}" target="_blank" rel="noopener">${t.slView}</a>` };
   }).filter(Boolean);
   $("#slides").innerHTML = items.map((it, i) => `
     <article class="slide${i === slideIdx ? " on" : ""}" aria-roledescription="slide" aria-label="${i + 1} / ${items.length}"${i === slideIdx ? "" : " inert"}>
       <img class="s-bg" src="${it.img}" alt="">
+      <span class="s-num" aria-hidden="true">0${i + 1}<small>/0${items.length}</small></span>
       <div class="s-info">
         <span class="s-kicker">${t.slBadge} • ${esc(it.kicker)}</span>
         <h2>${esc(it.title)}</h2>
         ${it.role ? `<p class="role">${esc(it.role)}</p>` : ""}
         <div class="cta">${it.cta}</div>
       </div>
-      <div class="s-media ${it.shape === "tall" ? "tall" : "wide"}">${it.media}</div>
+      <div class="s-media ${it.shape === "tall" ? "tall" : it.shape === "brand" ? "brand" : "wide"}">${it.media}</div>
     </article>`).join("");
   $("#sthumbs").innerHTML = items.map((it, i) => `
     <button role="tab" aria-selected="${i === slideIdx}" class="${i === slideIdx ? "on" : ""}" data-i="${i}" aria-label="${esc(it.title)}">
@@ -136,6 +149,7 @@ function renderProducts() {
   }).join("");
 }
 
+const LOCAL_GAL = GRAPHIC.filter((g) => !okId(g.video) && !/^\d+$/.test(g.id)).map((g) => g.id);
 function renderGraphic() {
   $("#graphic").innerHTML = GRAPHIC.map((g) => {
     const tall = g.shape === "tall" ? " tall" : g.shape === "post" ? " post" : "";
@@ -143,7 +157,7 @@ function renderGraphic() {
       <figcaption>${esc(g[lang])}</figcaption>`;
     if (okId(g.video)) return `<button class="g-card g-video${tall}" data-id="${esc(g.video)}" data-shape="tall" aria-label="${esc(g[lang])}">${inner}<span class="play">${PLAY}</span></button>`;
     if (/^\d+$/.test(g.id)) return `<a class="g-card${tall}" href="https://www.behance.net/gallery/${esc(g.id)}/${encodeURIComponent(g.slug)}" target="_blank" rel="noopener">${inner}</a>`;
-    return `<div class="g-card${tall}">${inner}</div>`;
+    return `<button class="g-card g-img${tall}" data-gal="${esc(LOCAL_GAL.join(","))}" data-start="${esc(g.id)}" aria-label="${esc(g[lang])}">${inner}</button>`;
   }).join("");
   [...$("#graphic").children].forEach((el, i) => { if (/^#[0-9a-f]{3,8}$/i.test(GRAPHIC[i].bg || "")) el.style.background = GRAPHIC[i].bg; });
 }
@@ -165,6 +179,8 @@ function applyLang() {
   renderProducts();
   const row = t.mq.map((x) => `<span>${esc(x)}</span><i>✦</i>`).join("");
   $("#mq").innerHTML = row + row + row + row;
+  $("#stats").innerHTML = [[VIDEOS.filter((v) => okId(v.id)).length, t.stVid], [GRAPHIC.length, t.stGfx]]
+    .map(([n, l]) => `<div class="stat"><b data-n="${n}">${statsDone ? n : 0}</b><span>+</span><p>${esc(l)}</p></div>`).join("");
 }
 
 $("#lang").addEventListener("click", () => {
@@ -196,13 +212,14 @@ let lastFocus;
 let curVid = -1;
 function playVid(i) {
   const list = VIDEOS.filter((v) => okId(v.id)); if (!list.length) return;
-  curVid = (i + list.length) % list.length; const v = list[curVid];
+  curVid = (i + list.length) % list.length; const v = list[curVid]; box.classList.remove("img");
   box.classList.toggle("tall", v.shape === "tall");
   frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="video"></iframe>`;
 }
 const openVideo = (e) => {
+  if (openGal(e)) return;
   const b = e.target.closest("button.thumb, button.thumb-cta, button.g-video"); if (!b || !okId(b.dataset.id)) return;
-  lastFocus = b;
+  lastFocus = b; box.classList.remove("img");
   box.classList.toggle("tall", b.dataset.shape === "tall");
   frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="video"></iframe>`;
   modal.hidden = false;
@@ -210,8 +227,26 @@ const openVideo = (e) => {
   curVid = VIDEOS.filter((v) => okId(v.id)).findIndex((v) => v.id === b.dataset.id);
   $("#close").focus();
 };
-$("#mprev").addEventListener("click", () => playVid(curVid + (lang === "ar" ? 1 : -1)));
-$("#mnext").addEventListener("click", () => playVid(curVid + (lang === "ar" ? -1 : 1)));
+/* image lightbox (brand galleries + local designs) */
+let gal = [], galIdx = 0;
+function showImg(i) {
+  if (!gal.length) return;
+  galIdx = (i + gal.length) % gal.length;
+  const g = GRAPHIC.find((x) => x.id === gal[galIdx]);
+  frame.innerHTML = `<figure class="lb"><img src="assets/graphic/${esc(gal[galIdx])}.webp" alt="${esc(g ? g[lang] : "")}"><figcaption>${esc(g ? g[lang] : "")}<span>${galIdx + 1} / ${gal.length}</span></figcaption></figure>`;
+  if (g && /^#[0-9a-f]{3,8}$/i.test(g.bg || "")) frame.querySelector(".lb img").style.background = g.bg;
+}
+const openGal = (e) => {
+  const b = e.target.closest("[data-gal]"); if (!b) return false;
+  gal = b.dataset.gal.split(",").filter((id) => GRAPHIC.some((g) => g.id === id)); if (!gal.length) return false;
+  lastFocus = b; box.classList.remove("tall"); box.classList.add("img");
+  showImg(Math.max(0, gal.indexOf(b.dataset.start || gal[0])));
+  modal.hidden = false; document.body.style.overflow = "hidden"; $("#close").focus();
+  return true;
+};
+const step = (d) => box.classList.contains("img") ? showImg(galIdx + d) : playVid(curVid + d);
+$("#mprev").addEventListener("click", () => step(lang === "ar" ? 1 : -1));
+$("#mnext").addEventListener("click", () => step(lang === "ar" ? -1 : 1));
 document.addEventListener("keydown", (e) => {
   if (modal.hidden) return;
   if (e.key === "ArrowLeft") $("#mprev").click();
@@ -242,7 +277,7 @@ slider.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") goSlide(slideIdx + (lang === "ar" ? -1 : 1));
 });
 function closeModal() {
-  modal.hidden = true; frame.innerHTML = ""; document.body.style.overflow = "";
+  modal.hidden = true; frame.innerHTML = ""; box.classList.remove("img"); document.body.style.overflow = "";
   if (lastFocus) lastFocus.focus();
 }
 $("#close").addEventListener("click", closeModal);
@@ -307,3 +342,69 @@ document.addEventListener("click", (e) => {
   else if (a.matches("button.thumb, button.thumb-cta, .g-video")) track("video");
   else if (a.matches(".g-card, .behance-link")) track("behance");
 });
+
+
+/* ================= premium motion layer ================= */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* scroll progress bar */
+const prog = document.createElement("div"); prog.className = "progress"; prog.setAttribute("aria-hidden", "true");
+document.body.appendChild(prog);
+const setProg = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+addEventListener("scroll", setProg, { passive: true }); setProg();
+
+/* count-up stats */
+const statIO = new IntersectionObserver((es) => es.forEach((x) => {
+  if (!x.isIntersecting) return; statIO.disconnect(); statsDone = true;
+  document.querySelectorAll(".stat b").forEach((b) => {
+    const n = +b.dataset.n; if (calm) { b.textContent = n; return; }
+    const t0 = performance.now(), d = 1400;
+    const tick = (now) => { const p = Math.min(1, (now - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}), { threshold: .6 });
+statIO.observe($("#stats"));
+
+/* staggered reveal for grid items (re-runs after filter / language change) */
+const gridIO = new IntersectionObserver((es) => es.forEach((x) => {
+  if (!x.isIntersecting) return; x.target.classList.add("in"); gridIO.unobserve(x.target);
+}), { threshold: .12 });
+const watchGrids = () => document.querySelectorAll("#videos > *, #graphic > *, #products > *").forEach((el, i) => {
+  if (el.classList.contains("rise")) return;
+  el.classList.add("rise"); el.style.transitionDelay = (i % 4) * 70 + "ms"; gridIO.observe(el);
+});
+new MutationObserver(watchGrids).observe($("main"), { childList: true, subtree: true });
+watchGrids();
+
+if (fine && !calm) {
+  /* 3D tilt on featured media */
+  $("#slides").addEventListener("pointermove", (e) => {
+    const m = e.target.closest(".slide.on .s-media > *"); if (!m) return;
+    const r = m.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    m.style.setProperty("--rx", (-py * 9).toFixed(2) + "deg"); m.style.setProperty("--ry", (px * 11).toFixed(2) + "deg");
+    m.style.setProperty("--gx", (px + .5) * 100 + "%"); m.style.setProperty("--gy", (py + .5) * 100 + "%");
+    m.classList.add("tilt");
+  });
+  $("#slides").addEventListener("pointerleave", () => document.querySelectorAll(".s-media > .tilt").forEach((m) => {
+    m.classList.remove("tilt"); m.style.setProperty("--rx", "0deg"); m.style.setProperty("--ry", "0deg");
+  }));
+
+  /* magnetic primary buttons */
+  document.addEventListener("pointermove", (e) => {
+    const b = e.target.closest(".btn.primary, .wa-float");
+    document.querySelectorAll(".mag").forEach((x) => { if (x !== b) { x.classList.remove("mag"); x.style.translate = ""; } });
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add("mag"); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`;
+  }, { passive: true });
+
+  /* soft light that follows the cursor across the hero */
+  const hero = $(".hero");
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--hx", e.clientX - r.left + "px"); hero.style.setProperty("--hy", e.clientY - r.top + "px");
+    hero.classList.add("lit");
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
+}
