@@ -7,6 +7,7 @@
    thumb = صورة الغلاف (assets/video)
    الفيديو الأول بالقائمة = الفيديو المميز بأول الصفحة */
 const VIDEOS = [
+  { id: "HQ2PxLEpoos", type: "edit", shape: "tall", thumb: "v9", ar: "الثقة — ريل حماسي", en: "Confidence — Hype Reel", roleAr: "مونتاج • موشن • دافنشي", roleEn: "Edit • Motion • DaVinci" },
   { id: "0jJU2IRVMc8", type: "motion", shape: "tall", thumb: "v8", ar: "نشامى الفجر", en: "Dawn Heroes", roleAr: "سلسلة سردّاد • موشن جرافيك", roleEn: "Sarddaad series • Motion Graphics" },
   { id: "RNFH9c0QHDE", type: "motion", shape: "tall", thumb: "v7", ar: "الرف اللي قدّام عينك", en: "The Shelf in Front of Your Eyes", roleAr: "سلسلة سردّاد • موشن جرافيك", roleEn: "Sarddaad series • Motion Graphics" },
   { id: "8CToh3Jvgwg", type: "motion", shape: "tall", thumb: "v6", ar: "ليش الأسعار بتخلص بـ99؟", en: "Why Prices End in .99", roleAr: "سلسلة سردّاد • موشن جرافيك", roleEn: "Sarddaad series • Motion Graphics" },
@@ -17,21 +18,27 @@ const VIDEOS = [
   { id: "XlvsiSecJ5U", type: "motion", shape: "tall", thumb: "v5", ar: "مش مطلوب منك تكون كامل", en: "Nobody Expects Perfect", roleAr: "مونتاج • موشن جرافيك", roleEn: "Edit • Motion Graphics" },
 ];
 
-/* السلايدر بأول الصفحة — أقوى ٣ أعمال
+/* السلايدر بأول الصفحة — أقوى ٤ أعمال
    kind: "video" (ref = id فيديو) | "graphic" (ref = id تصميم) | "brand" (هوية كاملة: cover + gallery)
    ar/en اختياري = عنوان بديل للسلايد */
 const FEATURED = [
   { kind: "video", ref: "0jJU2IRVMc8", ar: "نشامى الفجر", en: "Dawn Heroes" },
+  { kind: "video", ref: "HQ2PxLEpoos", ar: "الثقة — ريل حماسي", en: "Confidence — Hype Reel" },
   { kind: "brand", cover: "rc-logo", gallery: ["rc-logo", "rc-1", "rc-5", "rc-2", "rc-3", "rc-4"],
     ar: "Roast & Craft", en: "Roast & Craft",
     roleAr: "هوية كاملة لمقهى: شعار • بوستات • كاروسيل", roleEn: "Full café identity: Logo • Posts • Carousels" },
-  { kind: "video", ref: "8CToh3Jvgwg", ar: "ليش الأسعار بتخلص بـ99؟", en: "Why Prices End in .99" },
+  { kind: "brand", cover: "nabd-logo", gallery: ["nabd-logo", "nabd-1", "nabd-2", "nabd-3", "nabd-4", "nabd-5", "nabd-6"],
+    ar: "نبض تك", en: "Nabd Tech",
+    roleAr: "هوية حملة إطلاق لتطبيق مالي: شعار • بوستات • كاروسيل", roleEn: "Fintech app launch identity: Logo • Posts • Carousel" },
 ];
 
 /* الجرافيك ديزاين — من Behance */
 const BEHANCE = "https://www.behance.net/motasamnemrawei";
 const GRAPHIC = [
   /* مرتبة من الأقوى للأضعف — shape "tall" = غلاف ريل، video = بيشغّل الريل */
+  { id: "nabd-logo", ar: "نبض تك — الشعار", en: "Nabd Tech — Logo" },
+  { id: "nabd-1", shape: "post", bg: "#0B192C", ar: "نبض تك — بوست الإطلاق", en: "Nabd Tech — Launch Post" },
+  { id: "nabd-3", shape: "post", bg: "#F8FAFC", ar: "نبض تك — صفر رسوم", en: "Nabd Tech — Zero Fees" },
   { id: "rc-logo", ar: "Roast & Craft — الشعار", en: "Roast & Craft — Logo" },
   { id: "rc-1", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست الافتتاح", en: "Roast & Craft — Launch Post" },
   { id: "rc-5", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست منتج", en: "Roast & Craft — Product Post" },
@@ -42,6 +49,10 @@ const GRAPHIC = [
   { id: "rc-2", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ١", en: "Roast & Craft — Carousel 1" },
   { id: "rc-3", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ٢", en: "Roast & Craft — Carousel 2" },
   { id: "rc-4", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — كاروسيل ٣", en: "Roast & Craft — Carousel 3" },
+  { id: "nabd-2", shape: "post", bg: "#F8FAFC", ar: "نبض تك — كاروسيل ١", en: "Nabd Tech — Carousel 1" },
+  { id: "nabd-4", shape: "post", bg: "#0B192C", ar: "نبض تك — البطاقة", en: "Nabd Tech — The Card" },
+  { id: "nabd-5", shape: "post", bg: "#F8FAFC", ar: "نبض تك — حمّل التطبيق", en: "Nabd Tech — Get the App" },
+  { id: "nabd-6", shape: "post", bg: "#0B192C", ar: "نبض تك — الأمان", en: "Nabd Tech — Security" },
   { id: "252201773", slug: "_",    ar: "ميلك شيك",                   en: "Milkshake" },
   { id: "251873503", slug: "Iced-latte", ar: "آيس لاتيه",           en: "Iced Latte" },
   { id: "sard-ep01-2", shape: "tall", video: "8CToh3Jvgwg", ar: "غلاف ريل — الدماغ عليه سعر", en: "Reel Cover — A Price on the Brain" },
