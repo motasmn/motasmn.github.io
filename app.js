@@ -83,7 +83,7 @@ function renderSlider() {
       const title = x[lang] || "";
       const stack = gal.slice(1, 3).map((id, k) => `<img class="st st${k + 1}" src="assets/graphic/${esc(id)}.webp" alt="">`).join("");
       return { img, shape: "brand", title, kicker: t.brand, role: lang === "ar" ? x.roleAr : x.roleEn,
-        media: `<button class="brand-stack" data-gal="${esc(gal.join(","))}" aria-label="${esc(title)}">${stack}<img class="st st0" src="${img}" alt=""></button>`,
+        media: `<button class="brand-stack" data-gal="${esc(gal.join(","))}" aria-label="${esc(title)}">${stack}<img class="st st0${x.tall ? " tall" : ""}" src="${img}" alt=""></button>`,
         cta: `<button class="btn primary gal-cta" data-gal="${esc(gal.join(","))}">${t.slBrand}</button>` };
     }
     const g = GRAPHIC.find((g) => g.id === x.ref); if (!g) return null;

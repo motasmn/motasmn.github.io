@@ -25,6 +25,9 @@ const VIDEOS = [
 const FEATURED = [
   { kind: "video", ref: "0jJU2IRVMc8", ar: "نشامى الفجر", en: "Dawn Heroes" },
   { kind: "video", ref: "HQ2PxLEpoos", ar: "الثقة — ريل حماسي", en: "Confidence — Hype Reel" },
+  { kind: "brand", tall: true, cover: "glass-cover", gallery: ["glass-cover", "glass-1", "glass-2", "glass-3", "glass-4", "glass-5", "glass-6"],
+    ar: "تحت الزجاج", en: "Under Glass",
+    roleAr: "هوية بصرية كاملة: ٦ تصاميم • 3D • فوتوشوب", roleEn: "Full visual identity: 6 posters • 3D • Photoshop" },
   { kind: "brand", cover: "rc-logo", gallery: ["rc-logo", "rc-1", "rc-5", "rc-2", "rc-3", "rc-4"],
     ar: "Roast & Craft", en: "Roast & Craft",
     roleAr: "هوية كاملة لمقهى: شعار • بوستات • كاروسيل", roleEn: "Full café identity: Logo • Posts • Carousels" },
@@ -37,6 +40,13 @@ const FEATURED = [
 const BEHANCE = "https://www.behance.net/motasamnemrawei";
 const GRAPHIC = [
   /* مرتبة من الأقوى للأضعف — shape "tall" = غلاف ريل، video = بيشغّل الريل */
+  { id: "glass-cover", shape: "post", bg: "#061033", ar: "تحت الزجاج — الهوية كاملة", en: "Under Glass — The Full Identity" },
+  { id: "glass-1", shape: "post", bg: "#1F46F5", ar: "تحت الزجاج — شاشة", en: "Under Glass — Screen" },
+  { id: "glass-2", shape: "post", bg: "#061033", ar: "تحت الزجاج — كبسة", en: "Under Glass — Key Press" },
+  { id: "glass-3", shape: "post", bg: "#DCEBFA", ar: "تحت الزجاج — عدسة", en: "Under Glass — Lens" },
+  { id: "glass-4", shape: "post", bg: "#061033", ar: "تحت الزجاج — معالج", en: "Under Glass — Processor" },
+  { id: "glass-5", shape: "post", bg: "#1F46F5", ar: "تحت الزجاج — كليك", en: "Under Glass — Click" },
+  { id: "glass-6", shape: "post", bg: "#DCEBFA", ar: "تحت الزجاج — صوت", en: "Under Glass — Sound" },
   { id: "nabd-logo", ar: "نبض تك — الشعار", en: "Nabd Tech — Logo" },
   { id: "nabd-1", shape: "post", bg: "#0B192C", ar: "نبض تك — بوست الإطلاق", en: "Nabd Tech — Launch Post" },
   { id: "nabd-3", shape: "post", bg: "#F8FAFC", ar: "نبض تك — صفر رسوم", en: "Nabd Tech — Zero Fees" },
