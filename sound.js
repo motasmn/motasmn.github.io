@@ -50,11 +50,12 @@ function sfx(name, i, v) {
   if (quiet || !ac || now - heard[lane] < 70 || (ac.state !== "running" && now - touched > 300)) return;
   heard[lane] = now; voice[name](i, v);
 }
-/* بتنادى كل فريم من رسمة الحلقة، وصوتها بس لما الزائر يلفّها بإيده: 3 سنّات بين كل بطاقتين */
+/* بتنادى كل فريم من رسمة الحلقة، 3 سنّات بين كل بطاقتين */
 let at = null, teeth = 0;
 function wheel(pos, k, near) {
   const d = at === null ? 0 : pos - at, speed = Math.abs(d) / k * 60, step = Math.floor(pos * 3), now = performance.now(); at = pos;
-  if (quiet || !mine || ac?.state !== "running" || near <= 0 || speed < .05) { teeth = step; return; }
+  if (quiet || ac?.state !== "running" || near <= 0 || speed < .05) { teeth = step; return; }
+  if (!mine) near *= .4; /* همس لما تلف لحالها */
   voice.spin(speed, -Math.sign(d), near);
   if (step !== teeth && now - heard[2] > 38) { heard[2] = now; voice.tooth(speed, near); }
   teeth = step;

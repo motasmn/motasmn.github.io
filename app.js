@@ -119,8 +119,8 @@ let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep =
 const mod = (n) => ((n % N) + N) % N;
 function label(force) {
   const f = mod(Math.round(pos)); if (f === front && !force) return;
-  /* صوت بس لما الزائر يلفّها بإيده؛ لحالها بتلف ساكتة */
-  if (!force && mine && scrollY < H * .6) window.sfx?.("ring", f, .09);
+  /* أوضح لما الزائر يلفّها بإيده، وهمس لما تلف لحالها */
+  if (!force && scrollY < H * .6) window.sfx?.("ring", f, mine ? .09 : .03);
   front = f; const r = RING[f], t = T[lang];
   for (const el of [hero, bar]) { el.style.setProperty("--fg", r.fg); }
   hero.style.setProperty("--field", r.bg);
