@@ -11,15 +11,15 @@
   <meta property="og:description" content="مونتاج • موشن جرافيك • جرافيك ديزاين">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://motasmn.github.io/">
-  <meta property="og:image" content="https://motasmn.github.io/assets/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://motasmn.github.io/assets/og2.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="672">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://motasmn.github.io/">
   <meta name="theme-color" content="#F2A541">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23101114'/><circle cx='32' cy='32' r='12' fill='%23F2A541'/></svg>">
   <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
   <header class="bar" id="bar">
@@ -27,6 +27,7 @@
     <nav>
       <a href="#work" data-t="navWork"></a>
       <a href="#shop" data-t="navShop"></a>
+      <a class="wide" href="#about" data-t="navAbout"></a>
       <a href="#contact" data-t="navContact"></a>
       <button id="lang" type="button"></button>
     </nav>
@@ -53,7 +54,8 @@
 
     <section class="sec stop" id="work">
       <h2 data-t="vids"></h2>
-      <div class="vids" id="vids"></div>
+      <div class="vids few" id="vids"></div>
+      <div class="more phone"><button class="btn line" id="moreV" type="button" aria-expanded="false"></button></div>
     </section>
 
     <section class="ids stop" id="ids">
@@ -71,16 +73,17 @@
     </section>
 
     <section class="sec stop about" id="about">
-      <div><h2 data-t="about"></h2><p data-t="bio"></p></div>
+      <div><h2 data-t="about"></h2><p data-t="bio"></p><ul class="stats" id="stats"></ul></div>
       <ul class="skills" id="skills"></ul>
     </section>
 
     <section class="sec stop" id="shop">
-      <div class="shop"><h2 data-t="shop"></h2><div id="items"></div></div>
+      <div class="shop"><div><h2 data-t="shop"></h2><p data-t="how"></p></div><div id="items"></div></div>
     </section>
 
     <section class="contact stop" id="contact">
       <h2 data-t="ask"></h2>
+      <p data-t="lead"></p>
       <div class="acts">
         <a class="btn solid wa" target="_blank" rel="noopener" data-t="wa"></a>
         <a class="link" id="mail" data-t="mail"></a>
@@ -88,7 +91,7 @@
       <footer>
         <a href="#top" data-t="again"></a>
         <button id="still" type="button" aria-pressed="false"></button>
-        <span data-t="full"></span>
+        <span id="year"></span>
       </footer>
     </section>
   </main>
@@ -98,7 +101,7 @@
     <div id="view"></div>
   </dialog>
 
-  <script src="data.js?v=24"></script>
-  <script src="app.js?v=24"></script>
+  <script src="data.js?v=25"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>

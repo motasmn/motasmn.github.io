@@ -2,26 +2,26 @@
 const A = "assets/";
 const T = {
   ar: {
-    title: "معتصم النمراوي", name: "معتصم", word: "معتصم", navWork: "أعمالي", navShop: "القوالب", navContact: "تواصل", lang: "EN",
+    title: "معتصم النمراوي | Portfolio", name: "معتصم", word: "معتصم", navWork: "أعمالي", navShop: "المتجر", navAbout: "نبذة", navContact: "تواصل", lang: "EN",
     say: "بحوّل فكرتك لصورة بتعلق بالذاكرة", talk: "احكي معي", play: "شغّل الفيديو", see: "شوف الهوية",
     strip: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"],
-    vids: "مونتاج وموشن", ids: "هويات كاملة", design: "جرافيك ديزاين", more: "كل التصاميم", less: "أقل",
-    about: "نبذة", bio: "معتصم النمراوي، صانع محتوى بصري من الأردن. بصنع فيديوهات وتصاميم بتجمع بين الدقة الفنية والهوية البصرية عشان توصل رسالتك بأفضل صورة.",
+    vids: "مونتاج وموشن", ids: "هويات كاملة", design: "جرافيك ديزاين", more: "كل التصاميم", moreV: "كل الفيديوهات", less: "أقل", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", one: "جرافيك ديزاين، إعلان منتج", view: "شوف التصميم",
+    about: "نبذة", bio: "معتصم النمراوي، صانع محتوى بصري من الأردن (تصوير، مونتاج، وموشن جرافيك). أصنع فيديوهات وتصاميم تجمع بين الدقة الفنية والهوية البصرية المؤثرة لتقديم رسالتك بأفضل صورة.",
     skills: ["تصوير", "مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية"],
-    shop: "قوالب منيو جاهزة للمطاعم والكافيهات", buy: "شراء", soon: "قريباً",
-    ask: "عندك مشروع؟ خلينا نحكي", wa: "واتساب", mail: "إيميل", waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
-    again: "ارجع لأول الشريط", still: "وقّف الحركة", go: "شغّل الحركة", full: "معتصم النمراوي", close: "إغلاق",
+    shop: "قوالب منيو جاهزة للمطاعم والكافيهات", how: "عربي من الأساس، دفع بالبطاقة والتحميل فوري، ودعم بالعربي", peek: "صور القالب", next: "التالي", prev: "السابق", buy: "شراء", soon: "قريباً",
+    ask: "عندك مشروع؟ خلينا نحكي", lead: "بردّ عليك بأسرع وقت، واتساب أو إيميل، اللي بريحك", wa: "واتساب", mail: "إيميل", waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
+    again: "ارجع لفوق", still: "وقّف الحركة", go: "شغّل الحركة", full: "معتصم النمراوي", close: "إغلاق",
   },
   en: {
-    title: "Moatasem Al-Namrawi", name: "Moatasem", word: "Moatasem", navWork: "Work", navShop: "Shop", navContact: "Contact", lang: "عربي",
+    title: "Moatasem Al-Namrawi | Portfolio", name: "Moatasem", word: "Moatasem", navWork: "Work", navShop: "Shop", navAbout: "About", navContact: "Contact", lang: "عربي",
     say: "Turning your idea into visuals people remember", talk: "Let's talk", play: "Play video", see: "See identity",
     strip: ["Video editing", "Motion graphics", "Graphic design", "Visual identity", "Reels", "Videography"],
-    vids: "Editing and motion", ids: "Full identities", design: "Graphic design", more: "All designs", less: "Fewer",
-    about: "About", bio: "Moatasem Al-Namrawi, a visual content creator from Jordan. I make videos and designs that join technical precision with visual storytelling.",
+    vids: "Editing and motion", ids: "Full identities", design: "Graphic design", more: "All designs", moreV: "All videos", less: "Fewer", stVid: "edited and motion videos", stGfx: "designs and identities", one: "Graphic design, product ad", view: "View design",
+    about: "About", bio: "Moatasem Al-Namrawi, a visual content creator based in Jordan (videography, video editing and motion graphics). I craft videos and designs that blend technical precision with compelling visual storytelling.",
     skills: ["Videography", "Video editing", "Motion graphics", "Graphic design", "Visual identity"],
-    shop: "Ready menu templates for restaurants and cafés", buy: "Buy", soon: "Coming soon",
-    ask: "Got a project? Let's talk", wa: "WhatsApp", mail: "Email", waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
-    again: "Back to the start", still: "Pause motion", go: "Play motion", full: "Moatasem Al-Namrawi", close: "Close",
+    shop: "Ready menu templates for restaurants and cafés", how: "Made for Arabic, pay by card and download instantly, support in Arabic", peek: "Preview", next: "Next", prev: "Previous", buy: "Buy", soon: "Coming soon",
+    ask: "Got a project? Let's talk", lead: "I reply fast, WhatsApp or email, whichever suits you", wa: "WhatsApp", mail: "Email", waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
+    again: "Back to top", still: "Pause motion", go: "Play motion", full: "Moatasem Al-Namrawi", close: "Close",
   },
 };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -39,14 +39,14 @@ const brand = (key) => brands.find((b) => b.gallery.includes(key));
 /* الحلقة: العمل + لون الشاشة معه */
 const INK = "#101114", CREAM = "#EDE8DF", AMBER = "#F2A541", CORAL = "#E8836B", BRICK = "#A63F2B", SAND = "#F6D08F";
 const RING = [
-  { v: "v8", bg: AMBER, fg: INK }, { b: "glass-1", bg: CREAM, fg: INK }, { v: "v7", bg: INK, fg: AMBER }, { v: "v6", bg: SAND, fg: INK },
-  { b: "rc-1", bg: BRICK, fg: CREAM }, { v: "v10", bg: CORAL, fg: INK }, { b: "nabd-1", bg: CREAM, fg: INK }, { v: "v9", bg: BRICK, fg: CREAM },
-].map((r) => ({ ...r, w: r.v ? vid(r.v) : brand(r.b), img: r.v ? `${A}video/${r.v}.webp` : `${A}graphic/${r.b}.webp` })).filter((r) => r.w);
+  { v: "v8", bg: AMBER, fg: INK }, { b: "glass-6", bg: INK, fg: AMBER }, { v: "v6", bg: SAND, fg: INK }, { b: "rc-5", bg: BRICK, fg: CREAM },
+  { v: "v10", bg: CORAL, fg: INK }, { g: "252242653", bg: AMBER, fg: INK }, { v: "v9", bg: BRICK, fg: CREAM }, { b: "nabd-1", bg: CREAM, fg: INK },
+].map((r) => ({ ...r, w: r.v ? vid(r.v) : r.b ? brand(r.b) : GRAPHIC.find((g) => g.id === r.g), img: r.v ? `${A}video/${r.v}.webp` : `${A}graphic/${r.b || r.g}.webp` })).filter((r) => r.w);
 const N = RING.length, STEP = 2 * Math.PI / N;
 const BANDS = { "glass-1": ["#1F46F5", "#FFFFFF"], "rc-1": ["#F6EFE6", "#2A1A10"], "nabd-1": ["#0B192C", "#F8FAFC"] };
 /* لقطات قصيرة موجودة بمجلد clips */
 const CLIPS = [];
-const DESIGNS = GRAPHIC.filter((g) => !g.gallery && !brand(g.id) && !g.video);
+const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...LOOSE.filter((g) => !g.video), ...LOOSE.filter((g) => g.video)];
 
 /* ---------- العارض ---------- */
 const dlg = $("#dlg"), view = $("#view");
@@ -58,8 +58,10 @@ dlg.addEventListener("close", () => { view.replaceChildren(); kick(); });
 dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target === view) shut(); });
 $("#close").onclick = shut;
 const openVideo = (v) => /^[\w-]{11}$/.test(v.id) && (track("video"), open(`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${tidy(v[lang])}"></iframe>`, v[lang]));
-const openImages = (ids, name) => open(`<div class="reel" tabindex="0">${ids.map((g) => `<img src="${A}graphic/${g}.webp" alt="${tidy(name)}">`).join("")}</div>`, name);
-const openWork = (w) => w.gallery ? openImages(w.gallery, w[lang]) : openVideo(w);
+const step = (d, t) => `<button class="step" type="button" data-d="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>`;
+const openImages = (ids, name) => open(`<div class="reel" tabindex="0">${ids.map((g) => `<img src="${A}graphic/${g}.webp" alt="${tidy(name)}">`).join("")}</div>${ids.length > 1 ? step(-1, T[lang].prev) + step(1, T[lang].next) : ""}`, name);
+view.addEventListener("click", (e) => { const b = e.target.closest(".step"); if (b) $(".reel").scrollBy({ left: b.dataset.d * innerWidth * .6 * (lang === "ar" ? -1 : 1), behavior: "smooth" }); });
+const openWork = (w) => w.gallery ? openImages(w.gallery, w[lang]) : w.thumb ? openVideo(w) : openImages([w.id], w[lang]);
 
 /* ---------- المحتوى ---------- */
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>';
@@ -70,7 +72,7 @@ const ICONS = [
   '<path d="M8 34C14 16 34 16 40 34"/><rect x="5" y="31" width="6" height="6"/><rect x="37" y="31" width="6" height="6"/><g class="k-pen"><path d="M10 20.5h28"/><circle class="f" cx="10" cy="20.5" r="2.5"/><circle class="f" cx="38" cy="20.5" r="2.5"/></g>',
   '<circle cx="24" cy="24" r="17"/><rect class="k-sq" x="15" y="15" width="18" height="18"/><circle class="f" cx="24" cy="24" r="3.5"/>',
 ];
-let all = false;
+let all = false, allV = false;
 function render() {
   const t = T[lang], h = document.documentElement;
   h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr"; document.title = t.title;
@@ -82,17 +84,23 @@ function render() {
   $("#vids").innerHTML = VIDEOS.map((v, i) => `<button class="vid tip" type="button" data-i="${i}"><span class="shot"><img src="${A}video/${v.thumb}.webp" alt="" loading="lazy">${CLIPS.includes(v.thumb) ? `<video src="clips/${v.thumb}.mp4" muted loop playsinline preload="none"></video>` : ""}${PLAY}</span><b>${tidy(v[lang])}</b><small>${tidy(lang === "ar" ? v.roleAr : v.roleEn)}</small></button>`).join("");
   $("#bands").innerHTML = Object.keys(BANDS).map((k) => { const b = brand(k); return b ? `<article class="band" data-k="${k}"><div class="txt"><h3>${tidy(b[lang])}</h3><p>${tidy(lang === "ar" ? b.roleAr : b.roleEn)}</p><button class="btn" type="button">${t.see}</button></div><div class="fan">${b.gallery.filter((g) => !/logo|cover/.test(g)).slice(0, 3).map((g) => `<img src="${A}graphic/${g}.webp" alt="" loading="lazy">`).join("")}</div></article>` : ""; }).join("");
   $$(".band").forEach((el) => { const [b, f] = BANDS[el.dataset.k]; el.style.setProperty("--b", b); el.style.setProperty("--f", f); });
+  $("#stats").innerHTML = [[VIDEOS.length, t.stVid], [GRAPHIC.length, t.stGfx]].map(([n, l]) => `<li><b>${n}</b> ${l}</li>`).join("");
+  $("#year").textContent = `© ${new Date().getFullYear()} ${t.full}`;
   $("#skills").innerHTML = t.skills.map((s, i) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[i]}</svg>${s}</li>`).join("");
-  $("#items").innerHTML = TEMPLATES.map((p) => `<div class="item"><img src="${A}graphic/${esc(p.id)}.webp" alt="" loading="lazy"><div><b>${tidy(p[lang].split(" — ")[0])}</b><span><bdi dir="ltr">$${esc(p.price)}</bdi></span></div>${/^https:\/\//.test(p.buy) ? `<a class="btn solid" href="${esc(p.buy)}" target="_blank" rel="noopener">${t.buy}</a>` : `<span>${t.soon}</span>`}</div>`).join("");
+  $("#items").innerHTML = TEMPLATES.map((p) => `<div class="item"><button class="peek" type="button" data-id="${esc(p.id)}" aria-label="${t.peek}: ${tidy(p[lang])}"><img src="${A}graphic/${esc(p.id)}.webp" alt="" loading="lazy"></button><div><b>${tidy(p[lang].split(" — ")[0])} <bdi dir="ltr">$${esc(p.price)}</bdi></b><span>${tidy(lang === "ar" ? p.descAr : p.descEn)}</span></div>${/^https:\/\//.test(p.buy) ? `<a class="btn solid" href="${esc(p.buy)}" target="_blank" rel="noopener">${t.buy}</a>` : `<span>${t.soon}</span>`}</div>`).join("");
   /* نفس الكلمات مكررة كفاية لأعرض شاشة */
   const row = t.strip.map((s) => `<span dir="auto">${s}</span>`), words = (lang === "ar" ? row.reverse() : row).join("");
   $("#strip div").innerHTML = words.repeat(6);
-  tiles(); label(true); motion(); watch(); measure();
+  tiles(); vids(); label(true); motion(); watch(); measure();
 }
 function tiles() {
   $("#tiles").innerHTML = DESIGNS.slice(0, all ? DESIGNS.length : 8).map((g, i) => `<button class="tile" type="button" data-i="${i}"><img src="${A}graphic/${g.id}.webp" alt="" loading="lazy"><b>${tidy(g[lang])}</b></button>`).join("");
   $("#more").textContent = T[lang][all ? "less" : "more"]; $("#more").setAttribute("aria-expanded", all);
 }
+/* التلفون بيعرض 6 فيديوهات أول، واللابتوب كلهم */
+function vids() { $("#vids").classList.toggle("few", !allV); $("#moreV").textContent = T[lang][allV ? "less" : "moreV"]; $("#moreV").setAttribute("aria-expanded", allV); }
+$("#moreV").onclick = () => { allV = !allV; vids(); };
+$("#items").onclick = (e) => { const b = e.target.closest(".peek"); if (b) openWork(GRAPHIC.find((g) => g.id === b.dataset.id)); };
 $("#more").onclick = () => { all = !all; tiles(); measure(); };
 $("#lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; store.set("lang", lang); render(); };
 $("#vids").onclick = (e) => { const b = e.target.closest(".vid"); if (b) openVideo(VIDEOS[b.dataset.i]); };
@@ -115,8 +123,8 @@ function label(force) {
   for (const el of [hero, bar]) { el.style.setProperty("--fg", r.fg); }
   hero.style.setProperty("--field", r.bg);
   document.querySelector('meta[name="theme-color"]').content = bar.classList.contains("past") ? INK : r.bg;
-  $("#nowT").innerHTML = tidy(r.w[lang]); $("#nowR").innerHTML = tidy(lang === "ar" ? r.w.roleAr : r.w.roleEn);
-  $("#nowGo").textContent = r.w.gallery ? t.see : t.play;
+  $("#nowT").innerHTML = tidy(r.w[lang]); $("#nowR").innerHTML = tidy((lang === "ar" ? r.w.roleAr : r.w.roleEn) || t.one);
+  $("#nowGo").textContent = r.w.gallery ? t.see : r.w.thumb ? t.play : t.view;
   const c = $(".now"); c.classList.remove("swap"); void c.offsetWidth; c.classList.add("swap");
 }
 $("#nowGo").onclick = () => openWork(RING[front].w);
@@ -154,9 +162,9 @@ function drawRing(now, k) {
 
 /* ---------- الطريق والنقطة ---------- */
 const main = $("#main"), path = $("#road path"), dot = $("#dot"), strip = $("#strip div");
-let road = [], roadY = 0, half = 1, stripX = 0, bandEls = [], W = innerWidth, H = innerHeight;
+let road = [], roadY = 0, half = 1, stripX = 0, bandEls = [], W = innerWidth, H = innerHeight, barH = 56;
 function measure() {
-  W = document.documentElement.clientWidth; H = hero.clientHeight;
+  W = document.documentElement.clientWidth; H = hero.clientHeight; barH = bar.offsetHeight;
   const wide = W >= 900, w = Math.min(wide ? H * .29 : H * .235, W * .52);
   R = wide ? Math.min(W * .34, 600) : W * .6; tilt = H * (wide ? .06 : .09); cy = H * (wide ? .5 : .42);
   cards.forEach((c, i) => { c.style.width = w + "px"; c.style.height = w * (RING[i].v ? 16 / 9 : 5 / 4) + "px"; c.style.top = cy + "px"; });
@@ -192,7 +200,7 @@ let last = 0, raf = 0;
 function frame(now) {
   raf = 0; if (document.hidden || dlg.open) return;
   const dt = Math.min(50, now - last || 16), k = dt / 16.7; last = now;
-  const past = scrollY > H - 72;
+  const past = scrollY > H - barH;
   if (past !== bar.classList.contains("past")) { bar.classList.toggle("past", past); label(true); }
   if (scrollY < H) drawRing(now, k); else lastStep = now;
   if (!still) { stripX = (stripX + dt * .055) % half; strip.style.transform = `translate3d(${lang === "ar" ? stripX - half : -stripX}px,0,0)`; }
