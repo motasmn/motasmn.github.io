@@ -9,7 +9,7 @@ function synth(ac) {
     for (let i = 0; i < d.length; i++) { s += (Math.random() * 2 - 1 - s) * .3; d[i] = s * (1 - i / d.length) ** 3; }
   }
   const h = hiss.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = Math.random() * 2 - 1;
-  room.buffer = hall; wet.gain.value = .3; out.connect(ac.destination); out.connect(room).connect(wet).connect(ac.destination);
+  room.buffer = hall; wet.gain.value = .3; out.gain.value = matchMedia("(pointer: coarse)").matches ? 2.5 : 1; /* سماعة التلفون أضعف */ out.connect(ac.destination); out.connect(room).connect(wet).connect(ac.destination);
   const env = (t, v, up, down) => {
     const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + up);
     g.gain.exponentialRampToValueAtTime(.0001, t + up + down); g.connect(out); return g;
@@ -59,10 +59,17 @@ function wheel(pos, k, near) {
 }
 function wake() {
   touched = performance.now(); if (quiet) return;
-  if (!ac) { const C = window.AudioContext; if (!C) return; ac = new C(); voice = synth(ac); }
+  if (!ac) {
+    const C = window.AudioContext; if (!C) return;
+    if (navigator.audioSession) navigator.audioSession.type = "playback"; /* الآيفون: بدونها زر الصامت بيكتم الموقع */
+    const c = new C(); voice = synth(c); ac = c;
+  }
   if (ac.state !== "running") ac.resume().catch(() => {});
 }
-for (const e of ["pointerup", "click", "keydown"]) addEventListener(e, wake, true);
+/* touchend: الآيفون ما بيعتبر pointerup لمسة بتسمح بالصوت */
+for (const e of ["pointerup", "touchend", "click", "keydown"]) addEventListener(e, wake, true);
+/* بعد الخلفية الآيفون بيترك الصوت «شغّال» بس أخرس، فبنسكّره وأول لمسة بتعمل واحد جديد */
+document.addEventListener("visibilitychange", () => { if (document.hidden && ac) { ac.close().catch(() => {}); ac = voice = null; } });
 
 const snd = $("#snd"), paint = () => snd.setAttribute("aria-pressed", !quiet);
 snd.onclick = () => { quiet = !quiet; store.set("quiet", quiet ? "1" : "0"); paint(); if (!quiet) { wake(); sfx("open"); } };
