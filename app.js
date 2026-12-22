@@ -45,7 +45,7 @@ const RING = [
 const N = RING.length, STEP = 2 * Math.PI / N;
 const BANDS = { "glass-1": ["#1F46F5", "#FFFFFF"], "rc-1": ["#F6EFE6", "#2A1A10"], "nabd-1": ["#0B192C", "#F8FAFC"] };
 /* لقطات قصيرة موجودة بمجلد clips */
-const CLIPS = [];
+const CLIPS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"];
 const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...LOOSE.filter((g) => !g.video), ...LOOSE.filter((g) => g.video)];
 
 /* ---------- العارض ---------- */
