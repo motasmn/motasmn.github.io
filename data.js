@@ -78,7 +78,7 @@ const GRAPHIC = [
 /* القوالب للشراء. حط رابط دفع (https) بـ buy وبيطلع زر «اشتري الآن»؛ فاضي = «قريباً».
    colors = لون لكل صورة <id>-c1..c5. ملفات البيع نفسها ما بتنرفع على الموقع أبداً. */
 const TEMPLATES = [
-  { id: "hosh", price: 15, buy: "", colors: ["#3a1231", "#123a60", "#641226", "#26331f", "#222023"],
+  { id: "hosh", price: 15, buy: "https://payhip.com/b/Yv91Z", colors: ["#3a1231", "#123a60", "#641226", "#26331f", "#222023"],
     ar: "حوش — قالب منيو مطعم", en: "Hosh — Restaurant Menu Template",
     descAr: "منيو وعروض ببلاط نابلسي، بتغيّر الأسماء والأسعار والألوان وبتطبع.", descEn: "Menu and offers with Nablus cement tiles: change names, prices and colours, then print.",
     ptsAr: ["ملفات PSD عربية لفوتوشوب", "منيو A4 وبوستات وستوري", "5 ألوان جاهزة، أو ألوان مطعمك", "خطوط ودليل استخدام"],
