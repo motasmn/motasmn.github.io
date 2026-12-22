@@ -599,6 +599,5 @@ button.g-img { cursor: zoom-in; }
 .swatches button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(237,232,223,.35); cursor: pointer; transition: transform .2s; }
 .swatches button.on { border-color: var(--acc); transform: scale(1.18); }
 .tpl-how { font-size: .75rem; color: var(--mute); }
-.soon-h { margin: 3rem 0 1.4rem; color: var(--mute); font-size: 1rem; }
 .g-price { position: absolute; top: .6rem; inset-inline-end: .6rem; z-index: 3; background: var(--acc); color: var(--bg); font-weight: 700; font-size: .8rem; padding: .1rem .65rem; border-radius: 99px; }
 .lb .lb-buy { display: table; margin: .7rem auto 0; }
