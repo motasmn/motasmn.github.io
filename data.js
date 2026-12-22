@@ -25,6 +25,10 @@ const VIDEOS = [
 const FEATURED = [
   { kind: "video", ref: "0jJU2IRVMc8", ar: "نشامى الفجر", en: "Dawn Heroes" },
   { kind: "video", ref: "HQ2PxLEpoos", ar: "الثقة — ريل حماسي", en: "Confidence — Hype Reel" },
+  /* join: "rtl" = ملزّقة من اليمين لليسار، لأن المدينة تحت بتكمل بين الشرائح */
+  { kind: "brand", join: "rtl", cover: "shahiq-cover", gallery: ["shahiq-cover", "shahiq-1", "shahiq-2", "shahiq-3", "shahiq-4", "shahiq-5", "shahiq-6", "shahiq-7", "shahiq-8", "shahiq-9", "shahiq-10", "shahiq-11", "shahiq-12", "shahiq-13", "shahiq-14"],
+    ar: "شاهِق", en: "Shahiq",
+    roleAr: "هوية كاملة لشركة عقارات (مشروع تخيّلي): شعار • كاروسيل • مطبوعات • سوشال", roleEn: "Full real-estate identity (concept project): Logo • Carousel • Stationery • Social" },
   { kind: "brand", tall: true, cover: "glass-cover", gallery: ["glass-cover", "glass-1", "glass-2", "glass-3", "glass-4", "glass-5", "glass-6"],
     ar: "تحت الزجاج", en: "Under Glass",
     roleAr: "هوية بصرية كاملة: ٦ تصاميم • 3D • فوتوشوب", roleEn: "Full visual identity: 6 posters • 3D • Photoshop" },
@@ -44,6 +48,21 @@ const FEATURED = [
 const BEHANCE = "https://www.behance.net/motasamnemrawei";
 const GRAPHIC = [
   /* مرتبة من الأقوى للأضعف — shape "tall" = غلاف ريل، video = بيشغّل الريل */
+  { id: "shahiq-cover", shape: "post", bg: "#1D1C1A", ar: "شاهِق — الغلاف", en: "Shahiq — Cover" },
+  { id: "shahiq-1", shape: "post", bg: "#1D1C1A", ar: "شاهِق — ضوّ واحد", en: "Shahiq — One Light" },
+  { id: "shahiq-2", shape: "post", bg: "#E8E2D5", ar: "شاهِق — الاسم", en: "Shahiq — The Name" },
+  { id: "shahiq-3", shape: "post", bg: "#E8E2D5", ar: "شاهِق — عرض الشقة", en: "Shahiq — Apartment Offer" },
+  { id: "shahiq-4", shape: "post", bg: "#E8E2D5", ar: "شاهِق — بناء الشعار", en: "Shahiq — Logo Grid" },
+  { id: "shahiq-5", shape: "post", bg: "#1D1C1A", ar: "شاهِق — خطة الدفع", en: "Shahiq — Payment Plan" },
+  { id: "shahiq-6", shape: "post", bg: "#E8E2D5", ar: "شاهِق — حجر البلد", en: "Shahiq — Local Stone" },
+  { id: "shahiq-7", shape: "post", bg: "#E8E2D5", ar: "شاهِق — سياج الموقع", en: "Shahiq — Site Hoarding" },
+  { id: "shahiq-8", shape: "post", bg: "#1D1C1A", ar: "شاهِق — الختام", en: "Shahiq — Closing" },
+  { id: "shahiq-9", shape: "post", bg: "#1D1C1A", ar: "شاهِق — السوشال", en: "Shahiq — Social" },
+  { id: "shahiq-10", shape: "post", bg: "#E8E2D5", ar: "شاهِق — المطبوعات", en: "Shahiq — Stationery" },
+  { id: "shahiq-11", shape: "post", bg: "#E8E2D5", ar: "شاهِق — الألوان", en: "Shahiq — Color" },
+  { id: "shahiq-12", shape: "post", bg: "#E8E2D5", ar: "شاهِق — الخط", en: "Shahiq — Type" },
+  { id: "shahiq-13", shape: "post", bg: "#E8E2D5", ar: "شاهِق — الأيقونات", en: "Shahiq — Icons" },
+  { id: "shahiq-14", shape: "post", bg: "#1D1C1A", ar: "شاهِق — الهوية كاملة", en: "Shahiq — The Full Identity" },
   { id: "glass-cover", shape: "post", bg: "#061033", ar: "تحت الزجاج — الهوية كاملة", en: "Under Glass — The Full Identity" },
   { id: "glass-1", shape: "post", bg: "#1F46F5", ar: "تحت الزجاج — شاشة", en: "Under Glass — Screen" },
   { id: "glass-2", shape: "post", bg: "#061033", ar: "تحت الزجاج — كبسة", en: "Under Glass — Key Press" },

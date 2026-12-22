@@ -40,10 +40,10 @@ const brand = (key) => brands.find((b) => b.gallery.includes(key));
 const INK = "#101114", CREAM = "#EDE8DF", AMBER = "#F2A541", CORAL = "#E8836B", BRICK = "#A63F2B", SAND = "#F6D08F", WINE = "#4A0B1F";
 const RING = [
   { v: "v8", bg: AMBER, fg: INK }, { b: "glass-6", bg: INK, fg: AMBER }, { v: "v6", bg: SAND, fg: INK }, { b: "madda-4", bg: WINE, fg: CREAM },
-  { v: "v10", bg: CORAL, fg: INK }, { g: "252242653", bg: AMBER, fg: INK }, { v: "v9", bg: BRICK, fg: CREAM }, { b: "nabd-1", bg: CREAM, fg: INK },
+  { v: "v10", bg: CORAL, fg: INK }, { b: "shahiq-cover", bg: AMBER, fg: INK }, { v: "v9", bg: BRICK, fg: CREAM }, { b: "nabd-1", bg: CREAM, fg: INK },
 ].map((r) => ({ ...r, w: r.v ? vid(r.v) : r.b ? brand(r.b) : GRAPHIC.find((g) => g.id === r.g), img: r.v ? `${A}video/${r.v}.webp` : `${A}graphic/${r.b || r.g}.webp` })).filter((r) => r.w);
 const N = RING.length, STEP = 2 * Math.PI / N;
-const BANDS = { "glass-1": ["#1F46F5", "#FFFFFF"], "madda-1": ["#4A0B1F", "#F1E6DA"], "rc-1": ["#F6EFE6", "#2A1A10"], "nabd-1": ["#0B192C", "#F8FAFC"] };
+const BANDS = { "shahiq-1": ["#F2B441", "#1D1C1A"], "glass-1": ["#1F46F5", "#FFFFFF"], "madda-1": ["#4A0B1F", "#F1E6DA"], "rc-1": ["#F6EFE6", "#2A1A10"], "nabd-1": ["#0B192C", "#F8FAFC"] };
 /* لقطات قصيرة موجودة بمجلد clips */
 const CLIPS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"];
 const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...LOOSE.filter((g) => !g.video), ...LOOSE.filter((g) => g.video)];
@@ -59,7 +59,7 @@ dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target === view
 $("#close").onclick = shut;
 const openVideo = (v) => /^[\w-]{11}$/.test(v.id) && (track("video"), open(`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${tidy(v[lang])}"></iframe>`, v[lang]));
 const step = (d, t) => `<button class="step" type="button" data-d="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>`;
-const openImages = (ids, name, join) => open(`<div class="reel${join ? " join" : ""}" tabindex="0">${ids.map((g) => `<img src="${A}graphic/${g}.webp" alt="${tidy(name)}">`).join("")}</div>${ids.length > 1 ? step(-1, T[lang].prev) + step(1, T[lang].next) : ""}`, name);
+const openImages = (ids, name, join) => open(`<div class="reel${join ? ` join ${join}` : ""}" tabindex="0">${ids.map((g) => `<img src="${A}graphic/${g}.webp" alt="${tidy(name)}">`).join("")}</div>${ids.length > 1 ? step(-1, T[lang].prev) + step(1, T[lang].next) : ""}`, name);
 view.addEventListener("click", (e) => { const b = e.target.closest(".step"); if (!b) return; const r = $(".reel"); r.scrollBy({ left: b.dataset.d * innerWidth * .6 * (getComputedStyle(r).direction === "rtl" ? -1 : 1), behavior: "smooth" }); });
 const openWork = (w) => w.gallery ? openImages(w.gallery, w[lang], w.join) : w.thumb ? openVideo(w) : openImages([w.id], w[lang]);
 
@@ -82,7 +82,7 @@ function render() {
   $("#mail").href = `mailto:${CONTACT.email}`; $("#behance").href = BEHANCE;
 
   $("#vids").innerHTML = VIDEOS.map((v, i) => `<button class="vid tip" type="button" data-i="${i}"><span class="shot"><img src="${A}video/${v.thumb}.webp" alt="" loading="lazy">${CLIPS.includes(v.thumb) ? `<video src="clips/${v.thumb}.mp4" muted loop playsinline preload="none"></video>` : ""}${PLAY}</span><b>${tidy(v[lang])}</b><small>${tidy(lang === "ar" ? v.roleAr : v.roleEn)}</small></button>`).join("");
-  $("#bands").innerHTML = Object.keys(BANDS).map((k) => { const b = brand(k); return b ? `<article class="band" data-k="${k}"><div class="txt"><h3>${tidy(b[lang])}</h3><p>${tidy(lang === "ar" ? b.roleAr : b.roleEn)}</p><button class="btn" type="button">${t.see}</button></div><div class="fan${b.join ? " join" : ""}">${b.gallery.filter((g) => !/logo|cover/.test(g)).slice(0, 3).map((g) => `<img src="${A}graphic/${g}.webp" alt="" loading="lazy">`).join("")}</div></article>` : ""; }).join("");
+  $("#bands").innerHTML = Object.keys(BANDS).map((k) => { const b = brand(k); return b ? `<article class="band" data-k="${k}"><div class="txt"><h3>${tidy(b[lang])}</h3><p>${tidy(lang === "ar" ? b.roleAr : b.roleEn)}</p><button class="btn" type="button">${t.see}</button></div><div class="fan${b.join ? ` join ${b.join}` : ""}">${b.gallery.filter((g) => !/logo|cover/.test(g)).slice(0, 3).map((g) => `<img src="${A}graphic/${g}.webp" alt="" loading="lazy">`).join("")}</div></article>` : ""; }).join("");
   $$(".band").forEach((el) => { const [b, f] = BANDS[el.dataset.k]; el.style.setProperty("--b", b); el.style.setProperty("--f", f); });
   $("#stats").innerHTML = [[VIDEOS.length, t.stVid], [GRAPHIC.length, t.stGfx]].map(([n, l]) => `<li><b>${n}</b> ${l}</li>`).join("");
   $("#year").textContent = `© ${new Date().getFullYear()} ${t.full}`;
