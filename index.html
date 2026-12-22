@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://hits.sh; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://hits.sh; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>معتصم النمراوي | Portfolio</title>
   <meta name="description" content="معتصم النمراوي — مونتاج، موشن جرافيك وجرافيك ديزاين. Moatasem Al-Namrawi — Video Editing, Motion Graphics & Graphic Design.">
@@ -16,135 +16,89 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://motasmn.github.io/">
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#F2A541">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23101114'/><circle cx='32' cy='32' r='12' fill='%23F2A541'/></svg>">
   <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/video/v8.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="top">
-    <a class="logo" href="#home" data-i18n="logo">معتصم<span>.</span></a>
-    <nav class="nav">
-      <a href="#work" data-i18n="navWork">أعمالي</a>
-      <a href="#tools" data-i18n="navTools">المتجر</a>
-      <a href="#about" data-i18n="navAbout">نبذة</a>
-      <a href="#contact" data-i18n="navContact">تواصل</a>
+  <header class="bar" id="bar">
+    <a class="me" href="#top" data-t="name"></a>
+    <nav>
+      <a href="#work" data-t="navWork"></a>
+      <a href="#shop" data-t="navShop"></a>
+      <a href="#contact" data-t="navContact"></a>
+      <button id="lang" type="button"></button>
     </nav>
-    <button class="lang" id="lang" type="button" title="English / عربي">EN</button>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <p class="eyebrow reveal" data-i18n="heroEyebrow">مونتاج • موشن جرافيك • جرافيك ديزاين</p>
-      <h1 class="reveal" data-i18n="heroTitle">بحوّل فكرتك لصورة <em>بتعلق بالذاكرة</em></h1>
-      <p class="lead reveal" data-i18n="heroLead">معتصم النمراوي — صانع محتوى بصري من الأردن.</p>
-      <div class="cta reveal">
-        <a class="btn primary" href="#work" data-i18n="heroBtnWork">شوف أعمالي</a>
-        <a class="btn ghost wa-link" href="#" target="_blank" rel="noopener" data-i18n="heroBtnTalk">احكي معي</a>
+  <section class="hero" id="top">
+    <p class="say" data-t="say"></p>
+    <h1 class="word" data-t="word"></h1>
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <div class="cap">
+      <div class="now"><strong id="nowT"></strong><span id="nowR"></span></div>
+      <div class="acts">
+        <button class="btn solid" id="nowGo" type="button"></button>
+        <a class="btn line wa" target="_blank" rel="noopener" data-t="talk"></a>
       </div>
-      <div class="stats reveal" id="stats"></div>
-      <div class="slider reveal" id="slider" aria-roledescription="carousel">
-        <div class="slides" id="slides" aria-live="polite"></div>
-        <div class="sthumbs" id="sthumbs" role="tablist"></div>
+    </div>
+  </section>
+
+  <main id="main">
+    <svg class="road" id="road" aria-hidden="true"><path fill="none"/></svg>
+    <i class="dot" id="dot" aria-hidden="true"></i>
+
+    <div class="strip" id="strip" aria-hidden="true"><div></div></div>
+
+    <section class="sec stop" id="work">
+      <h2 data-t="vids"></h2>
+      <div class="vids" id="vids"></div>
+    </section>
+
+    <section class="ids stop" id="ids">
+      <div class="sec head"><h2 data-t="ids"></h2></div>
+      <div id="bands"></div>
+    </section>
+
+    <section class="sec stop" id="design">
+      <h2 data-t="design"></h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="more">
+        <button class="btn line" id="more" type="button" aria-expanded="false"></button>
+        <a class="link" id="behance" target="_blank" rel="noopener">Behance</a>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
-
-    <section class="work" id="work">
-      <div class="head reveal">
-        <span class="kicker">01</span><h2 data-i18n="workTitle">أعمالي</h2>
-        <div class="tabs" role="tablist">
-          <button class="tab active" role="tab" aria-selected="true" data-tab="video" data-i18n="tabVideo">مونتاج وموشن</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="graphic" data-i18n="tabGraphic">جرافيك ديزاين</button>
-        </div>
-      </div>
-
-      <div class="panel active" id="panel-video" role="tabpanel">
-        <div class="filters" id="filters">
-          <button class="chip active" data-filter="all" data-i18n="fAll">الكل</button>
-          <button class="chip" data-filter="edit" data-i18n="fEdit">مونتاج</button>
-          <button class="chip" data-filter="motion" data-i18n="fMotion">موشن</button>
-        </div>
-        <div class="grid videos" id="videos"></div>
-      </div>
-
-      <div class="panel" id="panel-graphic" role="tabpanel" hidden>
-        <div class="grid graphic" id="graphic"></div>
-        <div class="more"><a class="btn ghost behance-link" href="#" target="_blank" rel="noopener" data-i18n="behanceAll">كل الأعمال على Behance ↗</a></div>
-      </div>
+    <section class="sec stop about" id="about">
+      <div><h2 data-t="about"></h2><p data-t="bio"></p></div>
+      <ul class="skills" id="skills"></ul>
     </section>
 
-    <section class="tools" id="tools">
-      <div class="head reveal">
-        <div>
-          <span class="kicker">02</span><h2 data-i18n="toolsTitle">قوالب منيو جاهزة</h2>
-          <p class="sub" data-i18n="toolsLead">قوالب منيو عربية لأصحاب المطاعم والكافيهات.</p>
-        </div>
-      </div>
-      <ul class="perks reveal">
-        <li data-i18n="perk1">عربي من الأساس</li>
-        <li data-i18n="perk2">أسعار رمزية</li>
-        <li data-i18n="perk3">دعم بالعربي</li>
-      </ul>
-      <div class="templates" id="templates"></div>
-      <div class="grid products" id="products"></div>
+    <section class="sec stop" id="shop">
+      <div class="shop"><h2 data-t="shop"></h2><div id="items"></div></div>
     </section>
 
-    <section class="about" id="about">
-      <div class="about-inner reveal">
-        <span class="kicker">03</span><h2 data-i18n="aboutTitle">نبذة</h2>
-        <p class="bio" data-i18n="bio">معتصم النمراوي — صانع محتوى بصري (تصوير، مونتاج، وموشن جرافيك). أصنع فيديوهات وتصاميم تجمع بين الدقة الفنية والهوية البصرية المؤثرة لتقديم رسالتك بأفضل صورة.</p>
-        <ul class="skills">
-          <li data-i18n="s1">تصوير</li>
-          <li data-i18n="s2">مونتاج</li>
-          <li data-i18n="s3">موشن جرافيك</li>
-          <li data-i18n="s4">جرافيك ديزاين</li>
-          <li data-i18n="s5">هوية بصرية</li>
-        </ul>
+    <section class="contact stop" id="contact">
+      <h2 data-t="ask"></h2>
+      <div class="acts">
+        <a class="btn solid wa" target="_blank" rel="noopener" data-t="wa"></a>
+        <a class="link" id="mail" data-t="mail"></a>
       </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="contact-inner reveal">
-        <h2 data-i18n="contactTitle">عندك مشروع؟ <em>خلينا نحكي.</em></h2>
-        <p data-i18n="contactLead">بردّ عليك بأسرع وقت — واتساب أو إيميل، اللي بريحك.</p>
-        <div class="cta">
-          <a class="btn primary wa-link" href="#" target="_blank" rel="noopener" data-i18n="btnWa">واتساب</a>
-          <a class="btn ghost mail-link" href="#" data-i18n="btnMail">إيميل</a>
-        </div>
-      </div>
+      <footer>
+        <a href="#top" data-t="again"></a>
+        <button id="still" type="button" aria-pressed="false"></button>
+        <span data-t="full"></span>
+      </footer>
     </section>
   </main>
 
-  <footer class="foot">
-    <span>© <span id="year"></span> <span data-i18n="footName">معتصم النمراوي</span></span>
-    <a class="behance-link" href="#" target="_blank" rel="noopener">Behance</a>
-  </footer>
+  <dialog id="dlg">
+    <button class="btn solid close" id="close" type="button" data-t="close"></button>
+    <div id="view"></div>
+  </dialog>
 
-  <nav class="bnav" aria-label="Sections">
-    <a href="#home" data-i18n="bHome">الرئيسية</a>
-    <a href="#work" data-i18n="navWork">أعمالي</a>
-    <a href="#tools" data-i18n="navTools">المتجر</a>
-    <a href="#contact" data-i18n="navContact">تواصل</a>
-  </nav>
-
-  <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-  </a>
-
-  <div class="modal" id="modal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true">
-      <button class="mnav prev" id="mprev" type="button" aria-label="Previous">‹</button>
-      <button class="mnav next" id="mnext" type="button" aria-label="Next">›</button>
-      <button class="close" id="close" type="button" aria-label="Close">✕</button>
-      <div class="frame" id="frame"></div>
-    </div>
-  </div>
-
-  <script src="data.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="data.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
