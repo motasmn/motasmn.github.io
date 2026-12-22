@@ -10,7 +10,7 @@ const T = {
     skills: ["تصوير", "مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية"],
     shop: "قوالب منيو جاهزة للمطاعم والكافيهات", how: "عربي من الأساس، دفع بالبطاقة والتحميل فوري، ودعم بالعربي", peek: "صور القالب", next: "التالي", prev: "السابق", buy: "شراء", soon: "قريباً",
     ask: "عندك مشروع؟ خلينا نحكي", lead: "بردّ عليك بأسرع وقت، واتساب أو إيميل، اللي بريحك", wa: "واتساب", mail: "إيميل", waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
-    again: "ارجع لفوق", still: "وقّف الحركة", go: "شغّل الحركة", full: "معتصم النمراوي", close: "إغلاق",
+    again: "ارجع لفوق", still: "وقّف الحركة", go: "شغّل الحركة", full: "معتصم النمراوي", close: "إغلاق", snd: "أصوات الموقع",
   },
   en: {
     title: "Moatasem Al-Namrawi | Portfolio", name: "Moatasem", word: "Moatasem", navWork: "Work", navShop: "Shop", navAbout: "About", navContact: "Contact", lang: "عربي",
@@ -21,7 +21,7 @@ const T = {
     skills: ["Videography", "Video editing", "Motion graphics", "Graphic design", "Visual identity"],
     shop: "Ready menu templates for restaurants and cafés", how: "Made for Arabic, pay by card and download instantly, support in Arabic", peek: "Preview", next: "Next", prev: "Previous", buy: "Buy", soon: "Coming soon",
     ask: "Got a project? Let's talk", lead: "I reply fast, WhatsApp or email, whichever suits you", wa: "WhatsApp", mail: "Email", waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
-    again: "Back to top", still: "Pause motion", go: "Play motion", full: "Moatasem Al-Namrawi", close: "Close",
+    again: "Back to top", still: "Pause motion", go: "Play motion", full: "Moatasem Al-Namrawi", close: "Close", snd: "Site sounds",
   },
 };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -50,11 +50,11 @@ const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...L
 
 /* ---------- العارض ---------- */
 const dlg = $("#dlg"), view = $("#view");
-function open(html, label) { view.innerHTML = html; dlg.setAttribute("aria-label", label); dlg.showModal(); history.pushState({ dlg: 1 }, ""); }
+function open(html, label) { view.innerHTML = html; dlg.setAttribute("aria-label", label); dlg.showModal(); window.sfx?.("open"); history.pushState({ dlg: 1 }, ""); }
 const shut = () => { if (history.state?.dlg) history.back(); else dlg.close(); };
 addEventListener("popstate", () => dlg.open && dlg.close());
 dlg.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
-dlg.addEventListener("close", () => { view.replaceChildren(); kick(); });
+dlg.addEventListener("close", () => { view.replaceChildren(); window.sfx?.("close"); kick(); });
 dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target === view) shut(); });
 $("#close").onclick = shut;
 const openVideo = (v) => /^[\w-]{11}$/.test(v.id) && (track("video"), open(`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${tidy(v[lang])}"></iframe>`, v[lang]));
@@ -77,7 +77,7 @@ function render() {
   const t = T[lang], h = document.documentElement;
   h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr"; document.title = t.title;
   $$("[data-t]").forEach((e) => { e.textContent = t[e.dataset.t]; });
-  $("#lang").textContent = t.lang; $("#lang").lang = lang === "ar" ? "en" : "ar";
+  $("#lang").textContent = t.lang; $("#lang").lang = lang === "ar" ? "en" : "ar"; $("#snd").setAttribute("aria-label", t.snd);
   $$(".wa").forEach((a) => { a.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t.waMsg)}`; });
   $("#mail").href = `mailto:${CONTACT.email}`; $("#behance").href = BEHANCE;
 
@@ -115,10 +115,12 @@ const cards = RING.map((r, i) => {
   d.style.setProperty("--back", [AMBER, CORAL, SAND, BRICK][i % 4]); ring.append(d);
   return d;
 });
-let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep = performance.now(), held = null;
+let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep = performance.now(), held = null, mine = false;
 const mod = (n) => ((n % N) + N) % N;
 function label(force) {
   const f = mod(Math.round(pos)); if (f === front && !force) return;
+  /* بتعزف بس لما الزائر يلفّها بإيده */
+  if (mine && !force) window.sfx?.("ring", f);
   front = f; const r = RING[f], t = T[lang];
   for (const el of [hero, bar]) { el.style.setProperty("--fg", r.fg); }
   hero.style.setProperty("--field", r.bg);
@@ -128,7 +130,7 @@ function label(force) {
   const c = $(".now"); c.classList.remove("swap"); void c.offsetWidth; c.classList.add("swap");
 }
 $("#nowGo").onclick = () => openWork(RING[front].w);
-ring.addEventListener("pointerdown", (e) => { if (e.button) return; held = { x: e.clientX, x0: e.clientX, v: 0 }; ring.classList.add("held"); });
+ring.addEventListener("pointerdown", (e) => { if (e.button) return; mine = true; held = { x: e.clientX, x0: e.clientX, v: 0 }; ring.classList.add("held"); });
 addEventListener("pointermove", (e) => {
   if (!held) return;
   const d = (e.clientX - held.x) / R / STEP; held.x = e.clientX; held.v = held.v * .6 + d * .4; pos -= d; target = pos;
@@ -146,7 +148,7 @@ addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
 
 function drawRing(now, k) {
   if (!held) {
-    if (!still && now - lastStep > 4200) { target += lang === "ar" ? -1 : 1; lastStep = now; }
+    if (!still && now - lastStep > 4200) { target += lang === "ar" ? -1 : 1; lastStep = now; mine = false; }
     pos += (target - pos) * (1 - Math.pow(.92, k));
   }
   label();
