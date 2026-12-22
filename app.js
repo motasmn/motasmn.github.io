@@ -149,7 +149,8 @@ function renderProducts() {
   }).join("");
 }
 
-const LOCAL_GAL = GRAPHIC.filter((g) => !okId(g.video) && !/^\d+$/.test(g.id)).map((g) => g.id);
+const galOf = (id) => GRAPHIC.find((x) => x.id === id || (x.gallery || []).includes(id));
+const LOCAL_GAL = GRAPHIC.filter((g) => !g.gallery && !okId(g.video) && !/^\d+$/.test(g.id)).map((g) => g.id);
 function renderGraphic() {
   $("#graphic").innerHTML = GRAPHIC.map((g) => {
     const tall = g.shape === "tall" ? " tall" : g.shape === "post" ? " post" : "";
@@ -157,7 +158,7 @@ function renderGraphic() {
       <figcaption>${esc(g[lang])}</figcaption>`;
     if (okId(g.video)) return `<button class="g-card g-video${tall}" data-id="${esc(g.video)}" data-shape="tall" aria-label="${esc(g[lang])}">${inner}<span class="play">${PLAY}</span></button>`;
     if (/^\d+$/.test(g.id)) return `<a class="g-card${tall}" href="https://www.behance.net/gallery/${esc(g.id)}/${encodeURIComponent(g.slug)}" target="_blank" rel="noopener">${inner}</a>`;
-    return `<button class="g-card g-img${tall}" data-gal="${esc(LOCAL_GAL.join(","))}" data-start="${esc(g.id)}" aria-label="${esc(g[lang])}">${inner}</button>`;
+    return `<button class="g-card g-img${tall}" data-gal="${esc((g.gallery || LOCAL_GAL).join(","))}" data-start="${esc(g.gallery ? g.gallery[0] : g.id)}" aria-label="${esc(g[lang])}">${inner}</button>`;
   }).join("");
   [...$("#graphic").children].forEach((el, i) => { if (/^#[0-9a-f]{3,8}$/i.test(GRAPHIC[i].bg || "")) el.style.background = GRAPHIC[i].bg; });
 }
@@ -232,13 +233,13 @@ let gal = [], galIdx = 0;
 function showImg(i) {
   if (!gal.length) return;
   galIdx = (i + gal.length) % gal.length;
-  const g = GRAPHIC.find((x) => x.id === gal[galIdx]);
+  const g = galOf(gal[galIdx]);
   frame.innerHTML = `<figure class="lb"><img src="assets/graphic/${esc(gal[galIdx])}.webp" alt="${esc(g ? g[lang] : "")}"><figcaption>${esc(g ? g[lang] : "")}<span>${galIdx + 1} / ${gal.length}</span></figcaption></figure>`;
   if (g && /^#[0-9a-f]{3,8}$/i.test(g.bg || "")) frame.querySelector(".lb img").style.background = g.bg;
 }
 const openGal = (e) => {
   const b = e.target.closest("[data-gal]"); if (!b) return false;
-  gal = b.dataset.gal.split(",").filter((id) => GRAPHIC.some((g) => g.id === id)); if (!gal.length) return false;
+  gal = b.dataset.gal.split(",").filter(galOf); if (!gal.length) return false;
   lastFocus = b; box.classList.remove("tall"); box.classList.add("img");
   showImg(Math.max(0, gal.indexOf(b.dataset.start || gal[0])));
   modal.hidden = false; document.body.style.overflow = "hidden"; $("#close").focus();

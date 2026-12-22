@@ -43,6 +43,8 @@ const GRAPHIC = [
   { id: "rc-logo", ar: "Roast & Craft — الشعار", en: "Roast & Craft — Logo" },
   { id: "rc-1", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست الافتتاح", en: "Roast & Craft — Launch Post" },
   { id: "rc-5", shape: "post", bg: "#F6EFE6", ar: "Roast & Craft — بوست منتج", en: "Roast & Craft — Product Post" },
+  { id: "hosh", gallery: ["hosh-1", "hosh-2", "hosh-3", "hosh-4", "hosh-5", "hosh-6", "hosh-7", "hosh-8"], ar: "حوش — قالب منيو مطعم خاص", en: "Hosh — Personal Restaurant Menu Template" },
+  { id: "raghwa", gallery: ["raghwa-1", "raghwa-2", "raghwa-3", "raghwa-4", "raghwa-5", "raghwa-6", "raghwa-7", "raghwa-8"], ar: "رغوة — قالب منيو كافيه خاص", en: "Raghwa — Personal Café Menu Template" },
   { id: "sard-fajr-1", shape: "tall", video: "0jJU2IRVMc8", ar: "غلاف ريل — نشامى الفجر", en: "Reel Cover — Dawn Heroes" },
   { id: "sard-ep01-1", shape: "tall", video: "8CToh3Jvgwg", ar: "غلاف ريل — دماغك شاف 9", en: "Reel Cover — Your Brain Saw 9" },
   { id: "251559283", slug: "_",    ar: "كراج تصليح السيارات",        en: "Car Repair Garage" },
