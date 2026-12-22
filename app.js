@@ -14,7 +14,7 @@ const T = {
     contactTitle: "عندك مشروع؟ <em>خلينا نحكي.</em>",
     contactLead: "بردّ عليك بأسرع وقت — واتساب أو إيميل، اللي بريحك.",
     btnWa: "واتساب", btnMail: "إيميل", footName: "معتصم النمراوي",
-    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "المتجر", bHome: "الرئيسية", toolsTitle: "قوالب منيو جاهزة", toolsLead: "قوالب منيو عربية لأصحاب المطاعم والكافيهات.", tplHow: "الدفع والتسليم بالترتيب على واتساب", perk1: "عربي من الأساس", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اشتري على واتساب", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", slBrand: "شوف الهوية كاملة", brand: "هوية بصرية", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", stSeries: "سلسلة محتوى أصلية", scroll: "انزل", edit: "مونتاج", motion: "موشن",
+    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "المتجر", bHome: "الرئيسية", toolsTitle: "قوالب منيو جاهزة", toolsLead: "قوالب منيو عربية لأصحاب المطاعم والكافيهات.", tplHow: "دفع بالبطاقة، والتحميل فوري", tplSoon: "الشراء المباشر قريباً", perk1: "عربي من الأساس", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اشتري على واتساب", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", slBrand: "شوف الهوية كاملة", brand: "هوية بصرية", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", stSeries: "سلسلة محتوى أصلية", scroll: "انزل", edit: "مونتاج", motion: "موشن",
     waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
     title: "معتصم النمراوي | Portfolio",
   },
@@ -33,7 +33,7 @@ const T = {
     contactTitle: "Got a project? <em>Let's talk.</em>",
     contactLead: "I reply fast — WhatsApp or email, whichever suits you.",
     btnWa: "WhatsApp", btnMail: "Email", footName: "Moatasem Al-Namrawi",
-    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Shop", bHome: "Home", toolsTitle: "Ready menu templates", toolsLead: "Arabic menu templates for restaurants and cafés.", tplHow: "Payment and delivery arranged on WhatsApp", perk1: "Made for Arabic", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Buy on WhatsApp", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", slBrand: "View full identity", brand: "Brand Identity", stVid: "edited & motion videos", stGfx: "designs & identities", stSeries: "original content series", scroll: "Scroll", edit: "Editing", motion: "Motion",
+    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Shop", bHome: "Home", toolsTitle: "Ready menu templates", toolsLead: "Arabic menu templates for restaurants and cafés.", tplHow: "Pay by card, download instantly", tplSoon: "Direct checkout coming soon", perk1: "Made for Arabic", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Buy on WhatsApp", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", slBrand: "View full identity", brand: "Brand Identity", stVid: "edited & motion videos", stGfx: "designs & identities", stSeries: "original content series", scroll: "Scroll", edit: "Editing", motion: "Motion",
     waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
     title: "Moatasem Al-Namrawi | Portfolio",
   },
@@ -126,9 +126,8 @@ const ICONS = {
   subs: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/>',
   guide: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
 };
-const buyOf = (p) => /^https:\/\//.test(p.buy || "")
-  ? { href: p.buy, label: T[lang].pBuy }
-  : { href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${T[lang].pOrderMsg} ${p[lang]} ($${p.price})`)}`, label: T[lang].pOrder };
+/* الشراء من الموقع بس: بدون رابط دفع https ما في زر */
+const buyOf = (p) => /^https:\/\//.test(p.buy || "") ? { href: p.buy, label: T[lang].pBuy } : null;
 const galleryOf = (id) => GRAPHIC.find((g) => g.id === id)?.gallery || [];
 function renderTemplates() {
   $("#templates").innerHTML = TEMPLATES.map((p) => {
@@ -141,8 +140,8 @@ function renderTemplates() {
         <div class="swatches">${p.colors.map((c, i) => `<button class="${i ? "" : "on"}" data-src="assets/graphic/${esc(p.id)}-c${i + 1}.webp" aria-label="${lang === "ar" ? "لون" : "Colour"} ${i + 1}" aria-pressed="${!i}"></button>`).join("")}</div>
         <ul class="p-pts">${(lang === "ar" ? p.ptsAr : p.ptsEn).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="p-foot"><span class="p-price"><small>$</small>${Number(p.price)}</span>
-          <a class="btn primary" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label}</a></div>
-        ${b.href === p.buy ? "" : `<p class="tpl-how">${T[lang].tplHow}</p>`}
+          ${b ? `<a class="btn primary" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label}</a>` : `<span class="p-status">${T[lang].tplSoon}</span>`}</div>
+        ${b ? `<p class="tpl-how">${T[lang].tplHow}</p>` : ""}
       </div>
     </article>`;
   }).join("");
@@ -263,7 +262,8 @@ function showImg(i) {
   const g = galOf(gal[galIdx]);
   frame.innerHTML = `<figure class="lb"><img src="assets/graphic/${esc(gal[galIdx])}.webp" alt="${esc(g ? g[lang] : "")}"><figcaption>${esc(g ? g[lang] : "")}<span>${galIdx + 1} / ${gal.length}</span></figcaption></figure>`;
   const p = TEMPLATES.find((x) => galleryOf(x.id).includes(gal[galIdx]));
-  if (p) { const b = buyOf(p); frame.querySelector(".lb").insertAdjacentHTML("beforeend", `<a class="btn primary lb-buy" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label} — $${Number(p.price)}</a>`); }
+  const b = p && buyOf(p);
+  if (b) { frame.querySelector(".lb").insertAdjacentHTML("beforeend", `<a class="btn primary lb-buy" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label} — $${Number(p.price)}</a>`); }
   if (g && /^#[0-9a-f]{3,8}$/i.test(g.bg || "")) frame.querySelector(".lb img").style.background = g.bg;
 }
 const openGal = (e) => {
