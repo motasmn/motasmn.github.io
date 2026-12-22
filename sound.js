@@ -22,20 +22,40 @@ function synth(ac) {
   };
   /* نغمة خشب: الأساس + رنة عالية قصيرة + لمسة */
   const note = (i, v, late = 0) => { const t = ac.currentTime + .005 + late, f = hz(i); sine(f, t, v, .5); sine(f * 4, t, v * .22, .09); air(t, v * .35, .002, .02, 2400, 1600); };
+  /* العجلة: هواء مستمر بيعلى مع سرعتها ومن جهة لفّتها، وبيسكت لحاله إذا وقفت الرسمة */
+  const wind = ac.createBufferSource(), band = ac.createBiquadFilter(), gust = ac.createGain(), side = ac.createStereoPanner();
+  wind.buffer = hiss; wind.loop = true; band.type = "bandpass"; band.Q.value = .8; band.frequency.value = 300; gust.gain.value = 0;
+  wind.connect(band).connect(gust).connect(side).connect(out); wind.start();
   return {
-    ring: (i) => note(i, .13), tap: () => note(3, .09), hover: (i) => note(i, .025), stop: (i) => note(i, .045),
+    spin: (speed, dir, near) => {
+      const t = ac.currentTime, s = Math.min(1, speed / 5), g = gust.gain;
+      g.cancelScheduledValues(t); g.setTargetAtTime(s * .05 * near, t, .05); g.setTargetAtTime(0, t + .12, .08);
+      band.frequency.setTargetAtTime(300 + s * 900, t, .06); side.pan.setTargetAtTime(dir * s * .5, t, .1);
+    },
+    /* سنّة خشب: كل ما كانت العجلة أسرع بتكون أحدّ شوي */
+    tooth: (speed, near) => { const t = ac.currentTime, s = Math.min(1, speed / 5); sine(620 + s * 260, t, (.012 + s * .016) * near, .035); air(t, .014 * near, .001, .014, 2600, 1500); },
+    ring: note, tap: () => note(3, .09), hover: (i) => note(i, .025), stop: (i) => note(i, .045),
     open: () => { note(0, .09); note(3, .09, .07); note(5, .1, .14); air(ac.currentTime, .05, .16, .26, 500, 2200); },
     close: () => { note(5, .07); note(0, .08, .08); air(ac.currentTime, .035, .05, .26, 1800, 450); },
   };
 }
 
 let ac = null, voice = null, quiet = store.get("quiet") === "1", touched = 0;
-const heard = [0, 0];
+const heard = [0, 0, 0];
 /* أقل من 70ms بين صوت والثاني = بينترك، عشان ما يتكدسوا. الهمسات (مرور، قسم جديد) إلها عدّاد لحال عشان ما تاكل صوت النقر */
-function sfx(name, i) {
+function sfx(name, i, v) {
   const now = performance.now(), lane = +(name === "hover" || name === "stop");
   if (quiet || !ac || now - heard[lane] < 70 || (ac.state !== "running" && now - touched > 300)) return;
-  heard[lane] = now; voice[name](i);
+  heard[lane] = now; voice[name](i, v);
+}
+/* بتنادى كل فريم من رسمة الحلقة: 6 سنّات بين كل بطاقتين */
+let at = null, teeth = 0;
+function wheel(pos, k, near) {
+  const d = at === null ? 0 : pos - at, speed = Math.abs(d) / k * 60, step = Math.floor(pos * 6), now = performance.now(); at = pos;
+  if (quiet || ac?.state !== "running" || near <= 0 || speed < .05) { teeth = step; return; }
+  voice.spin(speed, -Math.sign(d), near);
+  if (step !== teeth && now - heard[2] > 38) { heard[2] = now; voice.tooth(speed, near); }
+  teeth = step;
 }
 function wake() {
   touched = performance.now(); if (quiet) return;

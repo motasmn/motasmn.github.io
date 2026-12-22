@@ -119,8 +119,8 @@ let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep =
 const mod = (n) => ((n % N) + N) % N;
 function label(force) {
   const f = mod(Math.round(pos)); if (f === front && !force) return;
-  /* بتعزف بس لما الزائر يلفّها بإيده */
-  if (mine && !force) window.sfx?.("ring", f);
+  /* أوضح لما الزائر يلفّها بإيده، وهمس لما تلف لحالها */
+  if (!force && scrollY < H * .6) window.sfx?.("ring", f, mine ? .13 : .045);
   front = f; const r = RING[f], t = T[lang];
   for (const el of [hero, bar]) { el.style.setProperty("--fg", r.fg); }
   hero.style.setProperty("--field", r.bg);
@@ -151,7 +151,7 @@ function drawRing(now, k) {
     if (!still && now - lastStep > 4200) { target += lang === "ar" ? -1 : 1; lastStep = now; mine = false; }
     pos += (target - pos) * (1 - Math.pow(.92, k));
   }
-  label();
+  label(); window.wheel?.(pos, k, 1 - scrollY / (H * .6));
   const p = pos + (still || held ? 0 : Math.sin(now / 1500) * .06);
   for (let i = 0; i < N; i++) {
     const a = (i - p) * STEP, c = Math.cos(a), s = Math.sin(a), el = cards[i];
