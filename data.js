@@ -80,6 +80,21 @@ const GRAPHIC = [
    buy    = رابط صفحة الدفع (Lemon Squeezy / Payhip ...). إذا فاضي، الطلب بيكون بالواتساب
    icon   = wave | beat | box | frame | subs | guide
    badge  = شارة اختيارية فوق البطاقة */
+/* القوالب للشراء. buy فاضي = الطلب على واتساب؛ حط رابط دفع (https) وبيصير «اشتري الآن».
+   colors = لون لكل صورة <id>-c1..c5. ملفات البيع نفسها ما بتنرفع على الموقع أبداً. */
+const TEMPLATES = [
+  { id: "hosh", price: 15, buy: "", colors: ["#3a1231", "#123a60", "#641226", "#26331f", "#222023"],
+    ar: "حوش — قالب منيو مطعم", en: "Hosh — Restaurant Menu Template",
+    descAr: "منيو وعروض ببلاط نابلسي، بتغيّر الأسماء والأسعار والألوان وبتطبع.", descEn: "Menu and offers with Nablus cement tiles: change names, prices and colours, then print.",
+    ptsAr: ["ملفات PSD عربية لفوتوشوب", "منيو A4 وبوستات وستوري", "5 ألوان جاهزة، أو ألوان مطعمك", "خطوط ودليل استخدام"],
+    ptsEn: ["Arabic Photoshop PSD files", "A4 menu, posts and stories", "5 ready palettes, or your own colours", "Fonts and a user guide"] },
+  { id: "raghwa", price: 15, buy: "", colors: ["#3a150f", "#1f3d22", "#5a0f35", "#2c1c55", "#2a1c15"],
+    ar: "رغوة — قالب منيو كافيه", en: "Raghwa — Café Menu Template",
+    descAr: "منيو كافيه مرسوم، ومعه بطاقة ولاء وعروض للسوشال.", descEn: "An illustrated café menu with a loyalty card and social offers.",
+    ptsAr: ["ملفات PSD عربية لفوتوشوب", "منيو وبطاقة ولاء وبوستات وستوري", "5 ألوان جاهزة، أو ألوان الكافيه", "خطوط ودليل استخدام"],
+    ptsEn: ["Arabic Photoshop PSD files", "Menu, loyalty card, posts and stories", "5 ready palettes, or your own colours", "Fonts and a user guide"] },
+];
+
 const PRODUCTS = [
   { id: "quietcut", icon: "wave", price: 9, status: "soon", buy: "", badgeAr: "الأقوى", badgeEn: "Flagship",
     ar: "QuietCut — قص الصمت", en: "QuietCut — Silence Cutter",

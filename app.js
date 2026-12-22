@@ -14,7 +14,7 @@ const T = {
     contactTitle: "عندك مشروع؟ <em>خلينا نحكي.</em>",
     contactLead: "بردّ عليك بأسرع وقت — واتساب أو إيميل، اللي بريحك.",
     btnWa: "واتساب", btnMail: "إيميل", footName: "معتصم النمراوي",
-    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "أدوات", bHome: "الرئيسية", toolsTitle: "أدوات بتسرّع شغلك", toolsLead: "إضافات صغيرة للمونتيرية والمصممين، بتوفّر ساعات من الشغل المتكرر.", perk1: "بتشتغل على دافنشي المجاني", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اطلبها", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري أداة", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", slBrand: "شوف الهوية كاملة", brand: "هوية بصرية", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", stSeries: "سلسلة محتوى أصلية", scroll: "انزل", edit: "مونتاج", motion: "موشن",
+    soon: "قريباً", mq: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"], navTools: "المتجر", bHome: "الرئيسية", toolsTitle: "قوالب وأدوات جاهزة", toolsLead: "قوالب منيو عربية لأصحاب المطاعم والكافيهات، وأدوات صغيرة للمونتيرية.", toolsSoon: "أدوات دافنشي — قريباً", tplHow: "الدفع والتسليم بالترتيب على واتساب", perk1: "عربي من الأساس", perk2: "أسعار رمزية", perk3: "دعم بالعربي", pSoon: "قريباً", pNotify: "بلّغني لما تنزل", pBuy: "اشتري الآن", pOrder: "اشتري على واتساب", pNotifyMsg: "مرحبا معتصم، بدي تبلغني لما تنزل أداة", pOrderMsg: "مرحبا معتصم، بدي أشتري", slBadge: "الأبرز", slPlay: "شغّل الفيديو ▶", slView: "شوف التصميم ↗", slBrand: "شوف الهوية كاملة", brand: "هوية بصرية", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", stSeries: "سلسلة محتوى أصلية", scroll: "انزل", edit: "مونتاج", motion: "موشن",
     waMsg: "مرحبا معتصم، شفت موقعك وحابب أحكي معك عن مشروع",
     title: "معتصم النمراوي | Portfolio",
   },
@@ -33,7 +33,7 @@ const T = {
     contactTitle: "Got a project? <em>Let's talk.</em>",
     contactLead: "I reply fast — WhatsApp or email, whichever suits you.",
     btnWa: "WhatsApp", btnMail: "Email", footName: "Moatasem Al-Namrawi",
-    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Tools", bHome: "Home", toolsTitle: "Tools that speed up your work", toolsLead: "Small add-ons for editors and designers that save hours of repetitive work.", perk1: "Works on DaVinci Resolve FREE", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Order", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", slBrand: "View full identity", brand: "Brand Identity", stVid: "edited & motion videos", stGfx: "designs & identities", stSeries: "original content series", scroll: "Scroll", edit: "Editing", motion: "Motion",
+    soon: "Coming soon", mq: ["Video Editing", "Motion Graphics", "Graphic Design", "Visual Identity", "Reels", "Videography"], navTools: "Shop", bHome: "Home", toolsTitle: "Ready templates and tools", toolsLead: "Arabic menu templates for restaurants and cafés, plus small tools for editors.", toolsSoon: "DaVinci tools — coming soon", tplHow: "Payment and delivery arranged on WhatsApp", perk1: "Made for Arabic", perk2: "Fair prices", perk3: "Support in Arabic", pSoon: "Coming soon", pNotify: "Notify me", pBuy: "Buy now", pOrder: "Buy on WhatsApp", pNotifyMsg: "Hi Moatasem, let me know when this tool is out:", pOrderMsg: "Hi Moatasem, I want to buy", slBadge: "Featured", slPlay: "Play video ▶", slView: "View design ↗", slBrand: "View full identity", brand: "Brand Identity", stVid: "edited & motion videos", stGfx: "designs & identities", stSeries: "original content series", scroll: "Scroll", edit: "Editing", motion: "Motion",
     waMsg: "Hi Moatasem, I saw your portfolio and I'd like to talk about a project",
     title: "Moatasem Al-Namrawi | Portfolio",
   },
@@ -126,7 +126,34 @@ const ICONS = {
   subs: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/>',
   guide: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
 };
+const buyOf = (p) => /^https:\/\//.test(p.buy || "")
+  ? { href: p.buy, label: T[lang].pBuy }
+  : { href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${T[lang].pOrderMsg} ${p[lang]} ($${p.price})`)}`, label: T[lang].pOrder };
+const galleryOf = (id) => GRAPHIC.find((g) => g.id === id)?.gallery || [];
+function renderTemplates() {
+  $("#templates").innerHTML = TEMPLATES.map((p) => {
+    const b = buyOf(p);
+    return `<article class="product tpl">
+      <button class="tpl-shot" data-gal="${esc(galleryOf(p.id).join(","))}" aria-label="${esc(p[lang])}"><img src="assets/graphic/${esc(p.id)}-c1.webp" alt="${esc(p[lang])}" width="296" height="415" loading="lazy"></button>
+      <div class="tpl-body">
+        <h3>${esc(p[lang])}</h3>
+        <p class="p-desc">${esc(lang === "ar" ? p.descAr : p.descEn)}</p>
+        <div class="swatches">${p.colors.map((c, i) => `<button class="${i ? "" : "on"}" data-src="assets/graphic/${esc(p.id)}-c${i + 1}.webp" aria-label="${lang === "ar" ? "لون" : "Colour"} ${i + 1}" aria-pressed="${!i}"></button>`).join("")}</div>
+        <ul class="p-pts">${(lang === "ar" ? p.ptsAr : p.ptsEn).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="p-foot"><span class="p-price"><small>$</small>${Number(p.price)}</span>
+          <a class="btn primary" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label}</a></div>
+        ${b.href === p.buy ? "" : `<p class="tpl-how">${T[lang].tplHow}</p>`}
+      </div>
+    </article>`;
+  }).join("");
+  [...$("#templates").children].forEach((el, k) => {
+    el.style.setProperty("--tpl", TEMPLATES[k].colors[0]);
+    el.querySelectorAll(".swatches button").forEach((s, i) => { s.style.background = TEMPLATES[k].colors[i]; });
+  });
+}
+
 function renderProducts() {
+  renderTemplates();
   const t = T[lang];
   $("#products").innerHTML = PRODUCTS.map((p) => {
     const name = p[lang], desc = lang === "ar" ? p.descAr : p.descEn, pts = (lang === "ar" ? p.ptsAr : p.ptsEn) || [];
@@ -155,7 +182,7 @@ function renderGraphic() {
   $("#graphic").innerHTML = GRAPHIC.map((g) => {
     const tall = g.shape === "tall" ? " tall" : g.shape === "post" ? " post" : "";
     const inner = `<img src="assets/graphic/${esc(g.id)}.webp" alt="${esc(g[lang])}" loading="lazy" width="600" height="${g.shape === "tall" ? 1066 : g.shape === "post" ? 750 : 469}">
-      <figcaption>${esc(g[lang])}</figcaption>`;
+      <figcaption>${esc(g[lang])}</figcaption>${TEMPLATES.filter((p) => p.id === g.id).map((p) => `<span class="g-price">$${Number(p.price)}</span>`).join("")}`;
     if (okId(g.video)) return `<button class="g-card g-video${tall}" data-id="${esc(g.video)}" data-shape="tall" aria-label="${esc(g[lang])}">${inner}<span class="play">${PLAY}</span></button>`;
     if (/^\d+$/.test(g.id)) return `<a class="g-card${tall}" href="https://www.behance.net/gallery/${esc(g.id)}/${encodeURIComponent(g.slug)}" target="_blank" rel="noopener">${inner}</a>`;
     return `<button class="g-card g-img${tall}" data-gal="${esc((g.gallery || LOCAL_GAL).join(","))}" data-start="${esc(g.gallery ? g.gallery[0] : g.id)}" aria-label="${esc(g[lang])}">${inner}</button>`;
@@ -235,6 +262,8 @@ function showImg(i) {
   galIdx = (i + gal.length) % gal.length;
   const g = galOf(gal[galIdx]);
   frame.innerHTML = `<figure class="lb"><img src="assets/graphic/${esc(gal[galIdx])}.webp" alt="${esc(g ? g[lang] : "")}"><figcaption>${esc(g ? g[lang] : "")}<span>${galIdx + 1} / ${gal.length}</span></figcaption></figure>`;
+  const p = TEMPLATES.find((x) => galleryOf(x.id).includes(gal[galIdx]));
+  if (p) { const b = buyOf(p); frame.querySelector(".lb").insertAdjacentHTML("beforeend", `<a class="btn primary lb-buy" href="${esc(b.href)}" target="_blank" rel="noopener">${b.label} — $${Number(p.price)}</a>`); }
   if (g && /^#[0-9a-f]{3,8}$/i.test(g.bg || "")) frame.querySelector(".lb img").style.background = g.bg;
 }
 const openGal = (e) => {
@@ -256,6 +285,14 @@ document.addEventListener("keydown", (e) => {
 $("#videos").addEventListener("click", openVideo);
 $("#slides").addEventListener("click", openVideo);
 $("#graphic").addEventListener("click", openVideo);
+$("#templates").addEventListener("click", (e) => {
+  const s = e.target.closest(".swatches button");
+  if (!s) return openGal(e);
+  const card = s.closest(".tpl");
+  card.querySelector(".tpl-shot img").src = s.dataset.src;
+  card.style.setProperty("--tpl", s.style.backgroundColor);
+  card.querySelectorAll(".swatches button").forEach((x) => { x.classList.toggle("on", x === s); x.setAttribute("aria-pressed", x === s); });
+});
 
 /* slider controls: thumbs, progress-driven autoplay, pause on hover/focus/hidden, swipe, arrows */
 const slider = $("#slider");
