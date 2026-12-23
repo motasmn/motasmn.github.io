@@ -37,8 +37,13 @@ h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 600; line-height: 1.3; }
 /* الواجهة */
 .hero { --field: var(--amber); --fg: var(--ink); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--field); color: var(--fg); transition: background-color 1s var(--ease), color .6s; }
 .say { position: absolute; z-index: 700; inset: 64px var(--pad) auto; text-align: center; font-size: clamp(15px, 1.4vw, 20px); font-weight: 500; }
-.word { position: absolute; z-index: 300; inset-inline: 0; top: 23%; text-align: center; font-weight: 600; font-size: min(23.6vw, 48svh); line-height: 1; transform: translateY(-50%); pointer-events: none; white-space: nowrap; user-select: none; }
-[lang="en"] .word { font-size: min(16.5vw, 40svh); letter-spacing: -.03em; }
+.word { position: absolute; z-index: 300; inset-inline: 0; top: calc(46px + 16%); text-align: center; font-weight: 600; font-size: min(18vw, 13svh); line-height: 1; transform: translateY(-66%); pointer-events: none; white-space: nowrap; user-select: none; }
+.word span { display: inline-block; position: relative; }
+.word b { display: inline-block; font-weight: inherit; transform: translateX(calc(var(--k, 0) * .5em)); }
+.word i + b { transform: translateX(calc(var(--k, 0) * -.5em)); }
+/* الكشيدة نفسها حرف تطويل ممطوط، عرضه الأصلي .201em */
+.word i { position: absolute; left: 49.76%; top: 0; font-style: normal; transform: translateX(-50%) scaleX(calc((var(--k, 0) + .1) / .201)); }
+[lang="en"] .word { letter-spacing: -.03em; transform: translateY(-50%); }
 .ring { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .ring.held { cursor: grabbing; }
 .ring > div { position: absolute; left: 50%; border-radius: 12px; overflow: hidden; will-change: transform; background: var(--back); }
@@ -52,13 +57,19 @@ h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 600; line-height: 1.3; }
 .now.swap > * { animation: rise .5s var(--ease) both; }
 .now.swap span { animation-delay: .06s; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+/* أول كبسة عالتلفون: الواجهة كلها زر */
+.enter { position: absolute; z-index: 800; inset: 0; width: 100%; padding: 0 var(--pad) max(24px, env(safe-area-inset-bottom)); display: grid; align-items: end; }
+.enter[hidden] { display: none; }
+.enter .btn { transition: transform .15s; }
+.enter:active .btn { transform: scale(.96); }
+.wait .acts { visibility: hidden; }
 .acts { display: flex; gap: 12px; align-items: center; }
 .hero .acts .btn { flex: 1; }
 /* اللون موروث من .hero، فانتقال ثاني عليه بيخلي الزر يبهت */
 .hero .line { transition: transform .2s var(--ease); }
 .hero .solid { background: var(--fg); color: var(--field); transition: background-color .6s, color 1s; }
 @media (min-width: 900px) {
-  .say { inset-block-start: 80px; } .word { top: 34%; }
+  .say { inset-block-start: 80px; } .word { top: calc(74px + 16%); font-size: min(16vw, 16svh); }
   .cap { inset-block-end: 40px; grid-template-columns: 1fr auto; align-items: end; }
   .now { text-align: start; }
 }

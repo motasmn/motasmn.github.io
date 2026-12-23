@@ -2,7 +2,7 @@
 const A = "assets/";
 const T = {
   ar: {
-    title: "معتصم النمراوي | Portfolio", name: "معتصم", word: "معتصم", navWork: "أعمالي", navShop: "المتجر", navAbout: "نبذة", navContact: "تواصل", lang: "EN",
+    title: "معتصم النمراوي | Portfolio", name: "معتصم", word: "معتصم", enter: "لفّ العجلة", navWork: "أعمالي", navShop: "المتجر", navAbout: "نبذة", navContact: "تواصل", lang: "EN",
     say: "بحوّل فكرتك لصورة بتعلق بالذاكرة", talk: "احكي معي", play: "شغّل الفيديو", see: "شوف الهوية",
     strip: ["مونتاج", "موشن جرافيك", "جرافيك ديزاين", "هوية بصرية", "ريلز", "تصوير"],
     vids: "مونتاج وموشن", ids: "هويات كاملة", design: "جرافيك ديزاين", more: "كل التصاميم", moreV: "كل الفيديوهات", less: "أقل", stVid: "فيديو مونتاج وموشن", stGfx: "تصميم وهوية", one: "جرافيك ديزاين، إعلان منتج", view: "شوف التصميم",
@@ -13,7 +13,7 @@ const T = {
     again: "ارجع لفوق", still: "وقّف الحركة", go: "شغّل الحركة", full: "معتصم النمراوي", close: "إغلاق", snd: "أصوات الموقع",
   },
   en: {
-    title: "Moatasem Al-Namrawi | Portfolio", name: "Moatasem", word: "Moatasem", navWork: "Work", navShop: "Shop", navAbout: "About", navContact: "Contact", lang: "عربي",
+    title: "Moatasem Al-Namrawi | Portfolio", name: "Moatasem", word: "Moatasem", enter: "Spin the wheel", navWork: "Work", navShop: "Shop", navAbout: "About", navContact: "Contact", lang: "عربي",
     say: "Turning your idea into visuals people remember", talk: "Let's talk", play: "Play video", see: "See identity",
     strip: ["Video editing", "Motion graphics", "Graphic design", "Visual identity", "Reels", "Videography"],
     vids: "Editing and motion", ids: "Full identities", design: "Graphic design", more: "All designs", moreV: "All videos", less: "Fewer", stVid: "edited and motion videos", stGfx: "designs and identities", one: "Graphic design, product ad", view: "View design",
@@ -50,7 +50,7 @@ const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...L
 
 /* ---------- العارض ---------- */
 const dlg = $("#dlg"), view = $("#view");
-function open(html, label) { view.innerHTML = html; dlg.setAttribute("aria-label", label); dlg.showModal(); window.sfx?.("open"); history.pushState({ dlg: 1 }, ""); }
+function open(html, label) { view.innerHTML = html; dlg.setAttribute("aria-label", label); dlg.showModal(); history.pushState({ dlg: 1 }, ""); }
 const shut = () => { if (history.state?.dlg) history.back(); else dlg.close(); };
 addEventListener("popstate", () => dlg.open && dlg.close());
 dlg.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
@@ -77,6 +77,9 @@ function render() {
   const t = T[lang], h = document.documentElement;
   h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr"; document.title = t.title;
   $$("[data-t]").forEach((e) => { e.textContent = t[e.dataset.t]; });
+  /* الاسم بالعربي نصّين وبينهم كشيدة بتنشدّ مع العجلة */
+  word.setAttribute("aria-label", t.word);
+  if (lang === "ar") word.innerHTML = '<span aria-hidden="true"><b>معتـ</b><i>ـ</i><b>ـصم</b></span>';
   $("#lang").textContent = t.lang; $("#lang").lang = lang === "ar" ? "en" : "ar"; $("#snd").setAttribute("aria-label", t.snd);
   $$(".wa").forEach((a) => { a.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t.waMsg)}`; });
   $("#mail").href = `mailto:${CONTACT.email}`; $("#behance").href = BEHANCE;
@@ -108,14 +111,14 @@ $("#tiles").onclick = (e) => { const b = e.target.closest(".tile"); if (b) openI
 $("#bands").onclick = (e) => { const b = e.target.closest(".btn, .fan"); if (b) openWork(brand(b.closest(".band").dataset.k)); };
 
 /* ---------- الحلقة ثلاثية الأبعاد ---------- */
-const ring = $("#ring"), hero = $("#top"), bar = $("#bar");
+const word = $(".word"), ring = $("#ring"), hero = $("#top"), bar = $("#bar");
 const cards = RING.map((r, i) => {
   const d = document.createElement("div"), im = new Image();
   im.src = r.img; im.alt = ""; im.draggable = false; d.append(im);
   d.style.setProperty("--back", [AMBER, CORAL, SAND, BRICK][i % 4]); ring.append(d);
   return d;
 });
-let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep = performance.now(), held = null, mine = false;
+let pos = -1.5, target = 0, front = -1, R = 300, tilt = 40, cy = 400, lastStep = performance.now(), held = null, mine = false, was = pos, pull = 0, room = 0;
 const mod = (n) => ((n % N) + N) % N;
 function label(force) {
   const f = mod(Math.round(pos)); if (f === front && !force) return;
@@ -130,6 +133,14 @@ function label(force) {
   const c = $(".now"); c.classList.remove("swap"); void c.offsetWidth; c.classList.add("swap");
 }
 $("#nowGo").onclick = () => openWork(RING[front].w);
+/* التلفون ما بيسمح بالصوت قبل أول كبسة، والسحب ما بينحسب. فأول كبسة هي اللي بتلف العجلة، ومعها الصوت من البداية */
+const first = $("#enter"); let wait = matchMedia("(pointer: coarse)").matches && store.get("quiet") !== "1";
+if (wait) { pos = was = 0; first.hidden = false; hero.classList.add("wait"); }
+addEventListener("click", () => {
+  if (!wait) return;
+  wait = false; first.hidden = true; hero.classList.remove("wait");
+  mine = true; target += lang === "ar" ? -2 : 2; lastStep = performance.now();
+});
 ring.addEventListener("pointerdown", (e) => { if (e.button) return; mine = true; held = { x: e.clientX, x0: e.clientX, v: 0 }; ring.classList.add("held"); });
 addEventListener("pointermove", (e) => {
   if (!held) return;
@@ -148,10 +159,12 @@ addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
 
 function drawRing(now, k) {
   if (!held) {
-    if (!still && now - lastStep > 4200) { target += lang === "ar" ? -1 : 1; lastStep = now; mine = false; }
+    if (!still && !wait && now - lastStep > 4200) { target += lang === "ar" ? -1 : 1; lastStep = now; mine = false; }
     pos += (target - pos) * (1 - Math.pow(.92, k));
   }
   label(); window.wheel?.(pos, k, 1 - scrollY / (H * .6));
+  pull += ((still ? 0 : Math.min(1, Math.abs(pos - was) / k * 14)) - pull) * (1 - Math.pow(.9, k)); was = pos;
+  word.style.setProperty("--k", (room * (.25 + .75 * pull)).toFixed(3));
   const p = pos + (still || held ? 0 : Math.sin(now / 1500) * .06);
   for (let i = 0; i < N; i++) {
     const a = (i - p) * STEP, c = Math.cos(a), s = Math.sin(a), el = cards[i];
@@ -167,8 +180,10 @@ const main = $("#main"), path = $("#road path"), dot = $("#dot"), strip = $("#st
 let road = [], roadY = 0, half = 1, stripX = 0, bandEls = [], W = innerWidth, H = innerHeight, barH = 56;
 function measure() {
   W = document.documentElement.clientWidth; H = hero.clientHeight; barH = bar.offsetHeight;
-  const wide = W >= 900, w = Math.min(wide ? H * .29 : H * .235, W * .52);
-  R = wide ? Math.min(W * .34, 600) : W * .6; tilt = H * (wide ? .06 : .09); cy = H * (wide ? .5 : .42);
+  const wide = W >= 900, w = Math.min(H * (wide ? .26 : .22), W * .52);
+  R = wide ? Math.min(W * .34, 600) : W * .6; tilt = H * (wide ? .06 : .04); cy = H * (wide ? .55 : .505);
+  /* قد إيش بتقدر الكشيدة تنشدّ (em) قبل ما يوصل الاسم لحافة الشاشة؛ 4.19 = عرض النصّين */
+  room = Math.max(0, Math.min(2.4, (W - 40) / parseFloat(getComputedStyle(word).fontSize) - 4.19));
   cards.forEach((c, i) => { c.style.width = w + "px"; c.style.height = w * (RING[i].v ? 16 / 9 : 5 / 4) + "px"; c.style.top = cy + "px"; });
   half = strip.scrollWidth / 6;
   bandEls = $$(".band").map((b) => ({ b, imgs: [...b.querySelectorAll(".fan.join, .fan:not(.join) img")] }));
