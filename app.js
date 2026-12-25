@@ -37,15 +37,15 @@ const brands = FEATURED.filter((f) => f.kind === "brand");
 const brand = (key) => brands.find((b) => b.gallery.includes(key));
 
 /* الحلقة: العمل + لون الشاشة معه */
-const INK = "#101114", CREAM = "#EDE8DF", AMBER = "#F2A541", CORAL = "#E8836B", BRICK = "#A63F2B", SAND = "#F6D08F";
+const INK = "#101114", CREAM = "#EDE8DF", AMBER = "#F2A541", CORAL = "#E8836B", BRICK = "#A63F2B", ICE = "#9DB0E0", SAND = "#F6D08F";
 const RING = [
   { v: "v8", bg: AMBER, fg: INK }, { b: "darza-cover", bg: CREAM, fg: INK }, { v: "v10", bg: CORAL, fg: INK },
-  { b: "glass-6", bg: INK, fg: AMBER }, { v: "v9", bg: BRICK, fg: CREAM }, { b: "shahiq-cover", bg: SAND, fg: INK },
+  { b: "glass-6", bg: INK, fg: AMBER }, { v: "v11", bg: ICE, fg: INK }, { b: "shahiq-cover", bg: SAND, fg: INK },
 ].map((r) => ({ ...r, w: r.v ? vid(r.v) : r.b ? brand(r.b) : GRAPHIC.find((g) => g.id === r.g), img: r.v ? `${A}video/${r.v}.webp` : `${A}graphic/${r.b || r.g}.webp` })).filter((r) => r.w);
 const N = RING.length, STEP = 2 * Math.PI / N;
 const BANDS = { "shahiq-1": ["#F2B441", "#1D1C1A"], "glass-1": ["#1F46F5", "#FFFFFF"], "darza-1": ["#B8975C", "#1B1612"], "madda-1": ["#4A0B1F", "#F1E6DA"], "rc-1": ["#F6EFE6", "#2A1A10"], "nabd-1": ["#0B192C", "#F8FAFC"] };
 /* لقطات قصيرة موجودة بمجلد clips */
-const CLIPS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"];
+const CLIPS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11"];
 const LOOSE = GRAPHIC.filter((g) => !g.gallery && !brand(g.id)), DESIGNS = [...LOOSE.filter((g) => !g.video), ...LOOSE.filter((g) => g.video)];
 
 /* ---------- العارض ---------- */

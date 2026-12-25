@@ -7,6 +7,7 @@
    thumb = صورة الغلاف (assets/video)
    الفيديو الأول بالقائمة = الفيديو المميز بأول الصفحة */
 const VIDEOS = [
+  { id: "t9VaxxdT0nM", type: "motion", shape: "tall", thumb: "v11", ar: "من الضجيج للهدوء — إعلان Liberty 4 NC", en: "From Noise to Silence — Liberty 4 NC Ad", roleAr: "إعلان تجريبي • ثلاثي أبعاد • موشن • تصميم صوت", roleEn: "Concept ad • 3D • Motion • Sound Design" },
   { id: "2AV8903PLe8", type: "motion", shape: "tall", thumb: "v10", ar: "قضية الموناليزا", en: "The Mona Lisa Case", roleAr: "قصة • موشن • دافنشي", roleEn: "Story • Motion • DaVinci" },
   { id: "HQ2PxLEpoos", type: "edit", shape: "tall", thumb: "v9", ar: "الثقة — ريل حماسي", en: "Confidence — Hype Reel", roleAr: "مونتاج • موشن • دافنشي", roleEn: "Edit • Motion • DaVinci" },
   { id: "0jJU2IRVMc8", type: "motion", shape: "tall", thumb: "v8", ar: "نشامى الفجر", en: "Dawn Heroes", roleAr: "سلسلة سردّاد • موشن جرافيك", roleEn: "Sarddaad series • Motion Graphics" },
